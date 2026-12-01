@@ -2754,6 +2754,38 @@
       "repository": "https://github.com/tpedneault/fenix-extensions"
     },
     {
+      "id": "fenix.kiln",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "fenix": ">=1.6, <2",
+          "runtime": "wasm",
+          "url": "https://github.com/tpedneault/fenix-extensions/releases/download/kiln-v1.0.0/fenix.kiln-1.0.0.fenixext",
+          "sha256": "9de265d2b49af1f25a7f97f3bd6f61971a622c09d7d685af5cf7191af30a7528",
+          "size": 433810,
+          "dependencies": {},
+          "categories": [
+            "tools"
+          ],
+          "api": "1.5",
+          "permissions": {
+            "editor": "read",
+            "filesystem": "project-read",
+            "process": [
+              "kiln",
+              "${setting:kiln.path}"
+            ]
+          }
+        }
+      ],
+      "name": "Kiln",
+      "description": "A Kiln project's plan in Fenix: its tree, board, roadmap and coverage on one page, status, links and new items edited in place, exports with Confluence and Jira, titles after IDs, the language server, and tools for coding agents -- all by running the kiln program",
+      "categories": [
+        "tools"
+      ],
+      "repository": "https://github.com/tpedneault/fenix-extensions"
+    },
+    {
       "id": "fenix.kubernetes",
       "versions": [
         {
