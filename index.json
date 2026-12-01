@@ -1453,6 +1453,24 @@
             "filesystem": "project-write",
             "fonts": true
           }
+        },
+        {
+          "version": "1.3.0",
+          "fenix": ">=1.5, <2",
+          "runtime": "wasm",
+          "url": "https://github.com/tpedneault/fenix-extensions/releases/download/diagrams-v1.3.0/fenix.diagrams-1.3.0.fenixext",
+          "sha256": "123f6197666ab9731f0fc84abf901247e5eb1fa844e7b0b60d328524335c1bf2",
+          "size": 1758450,
+          "dependencies": {},
+          "categories": [
+            "tools"
+          ],
+          "api": "1.5",
+          "permissions": {
+            "editor": "write",
+            "filesystem": "project-write",
+            "fonts": true
+          }
         }
       ],
       "name": "Diagrams",
