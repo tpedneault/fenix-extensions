@@ -102,6 +102,7 @@ Vim keys. It needs Fenix 1.5 or later.</p>
 <tr><td><code>i</code></td><td>Only what changed since your last review</td></tr>
 <tr><td><code>s</code></td><td>Submit: <code>a</code> approve, <code>r</code> request changes, <code>c</code> comment, <code>e</code> a summary, <code>S S</code> sends it. In the summary&#39;s box, <code>A</code> in Normal mode (<code>Ctrl+Shift+A</code> with standard keys) has your coding agent write it while the box is empty</td></tr>
 <tr><td><code>m</code></td><td>Merge: squash, rebase, delete the branch, when the checks pass; <code>m m</code></td></tr>
+<tr><td><code>E</code></td><td>Edit the request: its title, description, draft or ready, assignees, labels and target; <code>S S</code> saves it</td></tr>
 <tr><td><code>w</code>, <code>o</code>, <code>q</code></td><td>A worktree, the browser, close</td></tr>
 </tbody>
 </table></div>
@@ -123,6 +124,15 @@ yours to edit before <code>S S</code>. The first time, Fenix asks whether the Re
 extension may send the branch&#39;s diff to that agent.</p>
 <p>Once it&#39;s opened, a notification says so; Enter on it, or a click, opens
 the request in the browser.</p>
+<h3 id="readme-changing-it-once-its-open">Changing it once it&#39;s open</h3>
+<p>The same form edits a request that&#39;s open: opened again for a branch
+whose request is open (<code>o</code> on the Git page, the command), it&#39;s that
+request&#39;s, filled in as it stands; and <code>E</code> on a request&#39;s review page
+opens it for any request, its branch checked out or not. Make it a draft
+or ready for review, change who it&#39;s assigned to, its labels, title,
+description or target branch, then <code>S S</code> saves it. On GitHub the draft
+state moves by its GraphQL API, the rest by REST; on GitLab it&#39;s one
+change, a draft marked in its title as GitLab does.</p>
 <h3 id="readme-settings">Settings</h3>
 <p>Fenix&#39;s own, under Git and Forges (<code>SPC ,</code>, <code>Ctrl+,</code> with standard keys):</p>
 <div class="table"><table>
@@ -151,6 +161,21 @@ the request in the browser.</p>
 </section>
 <section class="doc" aria-labelledby="changelog">
 <h2 id="changelog">Changelog</h2>
+<h3 id="changelog-140">1.4.0</h3>
+<p>For Fenix 1.5 (extension API 1.5):</p>
+<ul class="tight">
+<li><p>A request that&#39;s open can be changed from Fenix: the request form, for
+a branch whose request is open, is that request&#39;s -- filled in as it
+stands -- and <code>E</code> on a request&#39;s review page opens it. Draft or ready,
+assignees, labels, title, description and target; <code>S S</code> saves.</p></li>
+</ul>
+<h3 id="changelog-131">1.3.1</h3>
+<p>For Fenix 1.5 (extension API 1.5):</p>
+<ul class="tight">
+<li><p><code>A</code> in a new request&#39;s description reads the branch&#39;s change against
+its base as it was found: a base branch that&#39;s only local (no
+<code>origin/main</code>) no longer leaves your agent with nothing to describe.</p></li>
+</ul>
 <h3 id="changelog-130">1.3.0</h3>
 <p>For Fenix 1.5 (extension API 1.5):</p>
 <ul class="tight">
@@ -200,7 +225,7 @@ head while Fenix runs.</p></li>
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Every extension here installs from inside Fenix: <kbd>SPC</kbd> <kbd>h</kbd> <kbd>x</kbd>. Made from the registry's signed index. Index as of <time datetime="2026-11-26">2026-11-26</time>.</p>
+<p>Every extension here installs from inside Fenix: <kbd>SPC</kbd> <kbd>h</kbd> <kbd>x</kbd>. Made from the registry's signed index. Index as of <time datetime="2026-12-01">2026-12-01</time>.</p>
 <p><a href="https://github.com/tpedneault/fenix-extensions">fenix-extensions</a> · MIT OR Apache-2.0</p>
 </div>
 </footer>

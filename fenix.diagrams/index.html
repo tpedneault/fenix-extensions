@@ -29,11 +29,11 @@
 <aside class="facts" aria-labelledby="facts-h">
 <h2 id="facts-h">At a glance</h2>
 <dl>
-<dt>Latest version</dt><dd>1.1.0</dd>
+<dt>Latest version</dt><dd>1.3.0</dd>
 <dt>Needs Fenix</dt><dd>1.5 or later, before 2 <code>&gt;=1.5, &lt;2</code></dd>
 <dt>Extension API</dt><dd>1.5 <span class="gloss">– a Fenix that offers it or a later 1.x runs it</span></dd>
 <dt>What it is</dt><dd>Code, run in Fenix&#39;s sandbox (WebAssembly)</dd>
-<dt>Download</dt><dd>1.7 MB</dd>
+<dt>Download</dt><dd>1.8 MB</dd>
 <dt>Repository</dt><dd><a href="https://github.com/tpedneault/fenix-extensions">github.com/tpedneault/fenix-extensions</a></dd>
 <dt>Source</dt><dd><a href="https://github.com/tpedneault/fenix-extensions/tree/main/extensions/diagrams">extensions/diagrams</a></dd>
 <dt>In the bundles</dt><dd><a href="../fenix.personal-bundle/index.html">Personal</a></dd>
@@ -46,7 +46,7 @@
 <li>In Fenix, press <kbd>SPC</kbd> <kbd>h</kbd> <kbd>x</kbd> to open the Extensions page.</li>
 <li>Search for <strong>Diagrams</strong>, and install it. Fenix shows what it may do before it installs anything.</li>
 </ol>
-<p class="aside">Or <a href="https://github.com/tpedneault/fenix-extensions/releases/download/diagrams-v1.1.0/fenix.diagrams-1.1.0.fenixext">download the package</a> and run <code>fenix --install-extension fenix.diagrams-1.1.0.fenixext</code>.</p>
+<p class="aside">Or <a href="https://github.com/tpedneault/fenix-extensions/releases/download/diagrams-v1.3.0/fenix.diagrams-1.3.0.fenixext">download the package</a> and run <code>fenix --install-extension fenix.diagrams-1.3.0.fenixext</code>.</p>
 </section>
 <section aria-labelledby="permissions">
 <h2 id="permissions">What it may do</h2>
@@ -64,7 +64,8 @@
 <li><p><strong>Drawn as you type.</strong> <code>SPC m p</code> in a <code>.mmd</code> file opens the drawing beside it, and each change redraws it. An error shows on its line, while the last drawing that worked stays up.</p></li>
 <li><p><strong>On their own.</strong> <code>SPC m v</code> opens the viewer. <code>+</code> <code>-</code> <code>0</code> zoom, <code>h</code> <code>j</code> <code>k</code> <code>l</code> pan, <code>Tab</code> walks the nodes (the one you&#39;re on is outlined), <code>Enter</code> goes to a node&#39;s line, and <code>/</code> finds a node.</p></li>
 <li><p><strong>Themes.</strong> <code>fenix</code> follows the editor theme. Mermaid&#39;s own are there too, and so are yours (<code>diagrams.themes</code>). <code>SPC m t</code> writes one into the diagram; <code>T</code> on its page tries one without writing it.</p></li>
-<li><p><strong>Exports.</strong> <code>SPC m e</code> writes an SVG or PNG beside the diagram, in the project.</p></li>
+<li><p><strong>A project&#39;s diagrams.</strong> A new one (<code>SPC m n</code>, or the notebook&#39;s <code>SPC n d</code>) goes into the project when one is open -- under <code>diagrams.folder</code> (<code>docs/diagrams</code>), in the folders you type (<code>auth/login-flow</code>) -- or into the notebook. <code>SPC m l</code> lists the project&#39;s diagrams by folder and opens one; <code>SPC m M</code> moves or renames the one you&#39;re in.</p></li>
+<li><p><strong>Exports.</strong> <code>SPC m e</code> copies the picture to the clipboard, or writes an SVG or PNG beside the diagram, in the project; <code>SPC m y</code> copies it straight away.</p></li>
 </ul>
 <p>With standard keys, <code>SPC m</code> is <code>Ctrl+K m</code>: <code>Ctrl+K m p</code>. It needs Fenix 1.5 or later (extension API 1.5): what it says names the keys of the key scheme you use, and yours where you rebound them -- run outside a diagram, a command says <code>C-k m p</code> previews one with standard keys, <code>SPC m p</code> with Vim keys.</p>
 <p>Flowchart edges are drawn straight, with square corners; set <code>diagrams.edges</code> to <code>rounded</code> for Mermaid&#39;s rounded corners.</p>
@@ -75,6 +76,7 @@
 <div class="table"><table>
 <thead><tr><th scope="col">Version</th><th scope="col">Fenix</th><th scope="col">API</th><th scope="col">Size</th><th scope="col">Package</th></tr></thead>
 <tbody>
+<tr><th scope="row">1.3.0</th><td><code>&gt;=1.5, &lt;2</code></td><td>1.5</td><td>1.8 MB</td><td><a href="https://github.com/tpedneault/fenix-extensions/releases/download/diagrams-v1.3.0/fenix.diagrams-1.3.0.fenixext">Download<span class="visually-hidden"> 1.3.0</span></a><code class="sha" title="SHA-256 123f6197666ab9731f0fc84abf901247e5eb1fa844e7b0b60d328524335c1bf2">123f619766…</code></td></tr>
 <tr><th scope="row">1.1.0</th><td><code>&gt;=1.5, &lt;2</code></td><td>1.5</td><td>1.7 MB</td><td><a href="https://github.com/tpedneault/fenix-extensions/releases/download/diagrams-v1.1.0/fenix.diagrams-1.1.0.fenixext">Download<span class="visually-hidden"> 1.1.0</span></a><code class="sha" title="SHA-256 9a3432b90dc52b4f84609d825e99f48658f93602e6b3c43511cc174aee5b047b">9a3432b90d…</code></td></tr>
 <tr><th scope="row">1.0.0</th><td><code>&gt;=1.0, &lt;2</code></td><td>1.0</td><td>1.7 MB</td><td><a href="https://github.com/tpedneault/fenix-extensions/releases/download/diagrams-v1.0.0/fenix.diagrams-1.0.0.fenixext">Download<span class="visually-hidden"> 1.0.0</span></a><code class="sha" title="SHA-256 5a3a82e5f174bd3ad11a0e686ad76802c7ddff581ea7d0afd21cf2ad798893d3">5a3a82e5f1…</code></td></tr>
 </tbody>
@@ -82,6 +84,29 @@
 </section>
 <section class="doc" aria-labelledby="changelog">
 <h2 id="changelog">Changelog</h2>
+<h3 id="changelog-130">1.3.0</h3>
+<p>For Fenix 1.5 (extension API 1.5):</p>
+<ul class="tight">
+<li><p>A project&#39;s own diagrams: a new diagram (<code>SPC m n</code>, the notebook&#39;s
+<code>SPC n d</code>, <code>diagram.new</code>) goes into the project when one is open --
+under <code>diagrams.folder</code> (<code>docs/diagrams</code> by default), in folders you
+type (<code>auth/login-flow</code>) -- or into the notebook, as you choose.</p></li>
+<li><p><code>SPC m l</code> (<code>diagram.list</code>) lists the project&#39;s diagrams by folder, with
+what each is, and opens the one picked; built and hidden folders
+(<code>node_modules</code>, <code>target</code>, <code>.git</code>) are left out.</p></li>
+<li><p><code>SPC m M</code> (<code>diagram.move</code>) moves or renames a diagram within the
+project, its unsaved edits along, its picture following it.</p></li>
+</ul>
+<h3 id="changelog-120">1.2.0</h3>
+<p>For Fenix 1.5 (extension API 1.5):</p>
+<ul class="tight">
+<li><p>Exporting (<code>SPC m e</code>, <code>e</code> on a diagram&#39;s page) asks how: copy the
+picture to the clipboard, or save it as an SVG or a PNG file beside the
+diagram, as before.</p></li>
+<li><p><code>SPC m y</code> (<code>y</code> on a diagram&#39;s page, <code>diagram.copy_picture</code>) copies the
+diagram to the clipboard as a picture straight away, drawn as an export
+is.</p></li>
+</ul>
 <h3 id="changelog-110">1.1.0</h3>
 <ul class="tight">
 <li><p>For Fenix 1.5 (extension API 1.5): what it says names the keys of the
@@ -99,7 +124,7 @@ standard keys, and <code>SPC m p</code> with Vim keys.</p></li>
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Every extension here installs from inside Fenix: <kbd>SPC</kbd> <kbd>h</kbd> <kbd>x</kbd>. Made from the registry's signed index. Index as of <time datetime="2026-11-26">2026-11-26</time>.</p>
+<p>Every extension here installs from inside Fenix: <kbd>SPC</kbd> <kbd>h</kbd> <kbd>x</kbd>. Made from the registry's signed index. Index as of <time datetime="2026-12-01">2026-12-01</time>.</p>
 <p><a href="https://github.com/tpedneault/fenix-extensions">fenix-extensions</a> · MIT OR Apache-2.0</p>
 </div>
 </footer>
