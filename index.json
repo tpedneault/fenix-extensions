@@ -4433,6 +4433,42 @@
               "gitlab"
             ]
           }
+        },
+        {
+          "version": "1.4.0",
+          "fenix": ">=1.5, <2",
+          "runtime": "wasm",
+          "url": "https://github.com/tpedneault/fenix-extensions/releases/download/review-v1.4.0/fenix.review-1.4.0.fenixext",
+          "sha256": "098e0d1c7c4fa72ab3d99bd74d4f05ed4ca01a0642e1ff5b562ca967f48d0368",
+          "size": 263385,
+          "dependencies": {},
+          "categories": [
+            "tools"
+          ],
+          "api": "1.5",
+          "permissions": {
+            "agents": true,
+            "editor": "write",
+            "filesystem": "project-write",
+            "network": [
+              "api.github.com",
+              "*.actions.githubusercontent.com",
+              "*.blob.core.windows.net",
+              "${setting:gitlab.base_url}"
+            ],
+            "process": [
+              "git",
+              "gh"
+            ],
+            "secrets": [
+              "github.token",
+              "gitlab.token"
+            ],
+            "settings": [
+              "git",
+              "gitlab"
+            ]
+          }
         }
       ],
       "name": "Review",
