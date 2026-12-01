@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiln · Fenix extensions</title>
+<meta name="description" content="A Kiln project&#39;s plan in Fenix: its tree, board, roadmap and coverage on one page, status, links and new items edited in place, exports with Confluence and Jira, titles after IDs, the language server, and tools for coding agents -- all by running the kiln program">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<div class="wrap bar">
+<a class="brand" href="../index.html"><svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><polygon points="8,45 16,45 16,7 8,11" fill="#D63A2F"/><polygon points="16,15 40,3 40,11 16,23" fill="#FF6A3D"/><polygon points="16,29 32,21 32,29 16,37" fill="#FFB547"/></svg><span class="word">fenix</span><span class="sub">extensions</span></a>
+<nav aria-label="Elsewhere"><a href="https://github.com/tpedneault/fenix">Fenix</a><a href="https://github.com/tpedneault/fenix-extensions">Source</a></nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All extensions</a></nav>
+<div class="head">
+<h1>Kiln</h1>
+<p class="id"><code>fenix.kiln</code></p>
+<p class="lead">A Kiln project&#39;s plan in Fenix: its tree, board, roadmap and coverage on one page, status, links and new items edited in place, exports with Confluence and Jira, titles after IDs, the language server, and tools for coding agents -- all by running the kiln program</p>
+<ul class="tags" aria-label="Categories"><li><a href="../index.html?category=tools">Tools</a></li></ul>
+</div>
+<div class="layout">
+<aside class="facts" aria-labelledby="facts-h">
+<h2 id="facts-h">At a glance</h2>
+<dl>
+<dt>Latest version</dt><dd>1.0.0</dd>
+<dt>Needs Fenix</dt><dd>1.6 or later, before 2 <code>&gt;=1.6, &lt;2</code></dd>
+<dt>Extension API</dt><dd>1.5 <span class="gloss">– a Fenix that offers it or a later 1.x runs it</span></dd>
+<dt>What it is</dt><dd>Code, run in Fenix&#39;s sandbox (WebAssembly)</dd>
+<dt>Download</dt><dd>434 KB</dd>
+<dt>Repository</dt><dd><a href="https://github.com/tpedneault/fenix-extensions">github.com/tpedneault/fenix-extensions</a></dd>
+<dt>Source</dt><dd><a href="https://github.com/tpedneault/fenix-extensions/tree/main/extensions/kiln">extensions/kiln</a></dd>
+</dl>
+</aside>
+<div class="content">
+<section aria-labelledby="install">
+<h2 id="install">Install</h2>
+<ol class="steps">
+<li>In Fenix, press <kbd>SPC</kbd> <kbd>h</kbd> <kbd>x</kbd> to open the Extensions page.</li>
+<li>Search for <strong>Kiln</strong>, and install it. Fenix shows what it may do before it installs anything.</li>
+</ol>
+<p class="aside">Or <a href="https://github.com/tpedneault/fenix-extensions/releases/download/kiln-v1.0.0/fenix.kiln-1.0.0.fenixext">download the package</a> and run <code>fenix --install-extension fenix.kiln-1.0.0.fenixext</code>.</p>
+</section>
+<section aria-labelledby="permissions">
+<h2 id="permissions">What it may do</h2>
+<p>Fenix holds it to these, and shows them before installing it. Everything else is closed to it.</p>
+<dl class="perms">
+<div><dt>Runs these programs on your computer</dt><dd><ul class="chips"><li><code>kiln</code></li><li><code>${setting:kiln.path}</code> <span class="gloss">the program the setting kiln.path names</span></li></ul></dd></div>
+<div><dt>Reads the files in your project</dt></div>
+<div><dt>Sees where you are in the editor – the file, the cursor, the selection – when its commands run</dt></div>
+</dl>
+</section>
+<section class="doc" aria-labelledby="readme">
+<h2 id="readme">About</h2>
+<p><a href="https://github.com/tpedneault/kiln">Kiln</a> keeps a project&#39;s requirements,
+decisions, milestones, tasks, tests and risks as Markdown in the
+repository. This extension is its place in Fenix: the plan on pages, edits
+to the items, exports, and tools for coding agents. It works by running the
+<code>kiln</code> program and showing what kiln says; it never writes an item file
+itself.</p>
+<p>It needs the <code>kiln</code> program, 1.0.0 or later, on the PATH (or its path in
+the setting <code>kiln.path</code>), and Fenix 1.6 or later. Without kiln it still
+loads: the plan, the doctor and every message say what is missing and how
+to install it. Nothing is downloaded.</p>
+<div class="table"><table>
+<thead><tr><th>Key</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>SPC m o</code></td><td>Open the plan</td></tr>
+<tr><td><code>SPC m f</code></td><td>Find an item</td></tr>
+<tr><td><code>SPC m v</code></td><td>Show the item under the cursor</td></tr>
+<tr><td><code>SPC m S</code></td><td>Start working on the item here</td></tr>
+</tbody>
+</table></div>
+<p>With standard keys they are <code>Ctrl+K m o</code> and so on.</p>
+<h3 id="readme-what-you-get">What you get</h3>
+<p>A folder with a <code>kiln.toml</code> at its top is a <code>KILN</code> project (a Rust or
+Python project that has one stays what it is and gets all of this too).
+Opening one gives you:</p>
+<ul class="tight">
+<li><p><strong>The plan</strong>, a page with a tab per view of the project, below.</p></li>
+<li><p><strong>Kiln&#39;s language server</strong> (<code>kiln lsp</code>): completion, hover, <code>gd</code>, <code>gr</code>,
+rename and problems in item files and code references. It is registered
+as the project loads, beside the other servers, with the same kiln the
+extension runs. Its languages are what <code>kiln lsp --languages</code> says
+(Markdown and the languages of the code <code>[code] paths</code> scans); a kiln
+without that command, 1.0.0 among them, gets Markdown only, said once on
+the extension&#39;s output page (<code>SPC h l</code>). A project whose
+<code>.fenix/tools.json</code> already runs kiln (what <code>kiln init --fenix</code> writes)
+keeps that one and the extension adds none, so kiln never runs twice. It
+is set again only when the languages or the kiln change (<code>kiln.path</code>,
+<code>kiln.toml</code> saved, <code>r</code>), and taken away when kiln is missing, too old or
+finds no <code>kiln.toml</code>.</p></li>
+<li><p><strong>The project doctor</strong> (<code>SPC p h</code>) has Kiln&#39;s rows: kiln found and its
+version (or that it is not on the PATH, or that the path <code>kiln.path</code>
+holds can&#39;t be run, with a fix row, <code>Kiln: how to install kiln</code>, that
+opens Kiln&#39;s install page in the browser), the project read (or kiln&#39;s
+own error line), the language server, and what the last <code>kiln check</code>
+found, with a fix row that opens the plan&#39;s Check tab.</p></li>
+<li><p><strong>Tasks</strong> (<code>SPC t t</code>): <code>kiln: check</code>, whose lines (<code>path:line:col: K102 error: message</code>) the task pane turns into quickfix entries, and the two
+export tasks, which name the project&#39;s <strong>file targets</strong> (Markdown, HTML,
+Word) and say so in their titles: <code>kiln: export (file targets only)</code>
+runs <code>kiln export -- NAME…</code> and <code>kiln: export --check (file targets only)</code> runs <code>kiln export --check -- NAME…</code>. No task passes <code>--yes</code> and
+none can name a Confluence target, so none publishes; a bare <code>kiln export</code> would plan Confluence targets against the live space, which is
+why they are named. When <code>kiln.toml</code> can&#39;t be read, or lists no file
+target, only <code>kiln: check</code> is offered.</p></li>
+<li><p><strong>The modeline</strong> says the last check&#39;s findings, <code>kiln 1 error, 2 warnings</code>, and nothing when there are none.</p></li>
+<li><p><strong>Titles after IDs</strong>, below.</p></li>
+<li><p><strong>A Kiln section on Home</strong> and <strong>a notification</strong> when a save breaks the
+project, below.</p></li>
+</ul>
+<h4 id="readme-titles-after-ids">Titles after IDs</h4>
+<p>In the files of the project you have open, an item ID the project lists is
+followed by its title and status, muted, the status in the colour its
+meaning has (done green, blocked red…):</p>
+<pre><code class="language-text">parent = &quot;MS-001&quot; · First release · active
+Anything slower; see [[ADR-001]] · Store readings in SQLite · accepted.
+// verifies: TASK-005 · Ask about retention rules · blocked, TASK-004 · Add the export button · todo
+</code></pre>
+<p>The text goes after a <code>[[…]]</code> mention&#39;s <code>]]</code> and a quoted ID&#39;s closing
+quote; titles are cut at 40 characters. Nothing is written into the file:
+it is drawn beside the text, moves with it as you type, and is worked out
+again when you stop typing, scroll, or the project is read again. Only IDs
+the project has, as whole words: not inside a file name
+(<code>TASK-002-write-readings.md</code>), a path or a URL, not on an item&#39;s own <code>id</code>
+line, nor where the line already shows the title (a heading); an unknown ID
+is for <code>kiln check</code> and the language server to point out. Any file under
+the project&#39;s folder counts, item files and code alike, but only the lines
+in view (and a margin) are looked at, and a file over 4 MiB not at all.
+When kiln or the project is lost they go, rather than show stale titles.
+Hover on an ID still comes from the language server; it gives no inlay
+hints of its own, so nothing is shown twice. <code>kiln.decorations</code> turns them
+off at once.</p>
+<h3 id="readme-the-plan">The plan</h3>
+<p><code>Kiln: open the plan</code> looks for kiln, reads the project (<code>kiln list</code>,
+<code>kiln status</code>, <code>kiln check</code>) and opens a page with a tab per view, in the
+order Kiln&#39;s own GUI has them, the project&#39;s name and the check&#39;s errors on
+its top line. It is read again on <code>r</code>, when a file is saved, when git&#39;s head
+moves, and every <code>kiln.refresh_seconds</code> while the page is in view. A read
+that fails keeps the last one on screen with kiln&#39;s line under it; kiln
+missing, too old, or finding no <code>kiln.toml</code> is said on every tab, in kiln&#39;s
+own words. Statuses are coloured by what they mean for their type (done, in
+progress, first, blocked, closed), the same on every tab.</p>
+<ul class="tight">
+<li><p><strong>Tree</strong> (<code>1</code>): every open item nested by <code>parent</code> under a heading per
+type, <code>REQ-014  Title  approved</code>. <code>a</code> shows closed items too.</p></li>
+<li><p><strong>Trace</strong> (<code>2</code>): <code>kiln trace</code>: each requirement, then a column per
+coverage role: what covers it (items, code locations, <code>+N</code>), or <code>gap</code>.
+<code>m</code> keeps only the items with a gap; <code>T</code> traces the next type.</p></li>
+<li><p><strong>Impact</strong> (<code>3</code>): <code>kiln impact</code> for the item <code>i</code> was pressed on, on any
+tab: everything that reaches it, nearest first, with its path (<code>verifies REQ-001</code>, <code>child of REQ-002</code>), code locations included.</p></li>
+<li><p><strong>Board</strong> (<code>4</code>): the work (tasks; else the types with done statuses, not
+milestones) under a heading per status with its count; open work says
+<code>ready</code> or <code>waits on TASK-003</code>, and <code>· owner</code> when claimed, as <code>kiln next</code>
+and <code>kiln status</code> say. Closed statuses wait for <code>a</code>. <code>H</code> and <code>L</code> move the
+item to the previous or next status in its type&#39;s order.</p></li>
+<li><p><strong>Roadmap</strong> (<code>5</code>): the milestones by due date, each with its status and
+<code>kiln status</code>&#39;s progress (<code>1/5 ██░░░░░░░░</code>), its open work under it with
+the Board&#39;s marks, then the work in no milestone. Closed milestones wait
+for <code>a</code>.</p></li>
+<li><p><strong>Decisions</strong> (<code>6</code>): the decision log in ID order, <code>supersedes ADR-013</code> /
+<code>superseded by ADR-024</code>.</p></li>
+<li><p><strong>Changes</strong> (<code>7</code>): <code>kiln diff</code> since a baseline, under Added, Changed and
+Removed, as kiln words them. <code>b</code> asks for the baseline (a tag, a branch,
+a commit, or <code>A..B</code>) in Fenix&#39;s prompt; there is none until you give one,
+and it is kept with the page.</p></li>
+<li><p><strong>Item</strong> (<code>8</code>): <code>kiln show</code> for the item <code>v</code> was pressed on: its facts,
+its parent and children, its links both ways, mentions and code
+locations, a row each. <code>v</code> on a row follows it; <code>&lt;</code> and <code>&gt;</code> go back and
+forward.</p></li>
+<li><p><strong>Check</strong> (<code>9</code>): <code>kiln check</code>&#39;s findings under their file, in line order.
+<code>Enter</code> opens the line; <code>e</code> keeps the errors only.</p></li>
+<li><p><strong>Exports</strong> (<code>0</code>): <code>kiln export --dry-run</code> for each target, and the Jira
+mirror: see &quot;Exports and publishing&quot; and &quot;Jira&quot;.</p></li>
+<li><p><strong>Comments</strong> (<code>Tab</code> from Exports): the unresolved Confluence comments by
+the item they are about: see &quot;Comments&quot;.</p></li>
+</ul>
+<p>On every tab the cursor stays on the same item when the project is read
+again (or where it was, when that item went away). <code>/</code> narrows the rows as
+you type (headings and parents of a match stay), <code>Enter</code> keeps the filter
+and <code>Esc</code> clears it. <code>Enter</code> on a row opens the item&#39;s file at its line, or
+the code location or finding the row is: only a file under the project&#39;s
+folder, a path in kiln&#39;s answer that would leave it is refused, saying so.
+The mouse clicks a tab or a row, a double click opens it, the wheel moves
+three rows. <code>q</code> and <code>Esc</code> close the page. The page reopens with your next
+session as you left it: the tab, and each tab&#39;s cursor, filter and <code>a</code>.
+Several plan pages can be open in different panes, each with its own.</p>
+<p>From a buffer, <code>Kiln: show the item under the cursor</code> (<code>SPC m v</code>) and <code>Kiln: impact of the item under the cursor</code> (<code>SPC m i</code>) take the ID under the
+cursor that the project has, else the item whose file it is, else say what
+they looked at; <code>Kiln: find an item</code> (<code>SPC m f</code>) is Fenix&#39;s picker over
+every item (ID, title, status), then its Item tab.</p>
+<h3 id="readme-editing">Editing</h3>
+<p>Every edit is on the plan&#39;s keys (on the item under the cursor, on every
+tab) and on commands from a buffer (on the item the cursor is on, found as
+<code>show</code> finds it). Each is a pick or two and a prompt in Fenix&#39;s own picker
+and prompt, then <strong>one</strong> kiln command, with every value as a single
+argument (a title that starts with <code>-</code> is a title). What each runs:</p>
+<div class="table"><table>
+<thead><tr><th>Edit</th><th>Asks</th><th>Runs</th></tr></thead>
+<tbody>
+<tr><td>status</td><td>one of the item&#39;s type&#39;s statuses</td><td><code>kiln set -- ID status=…</code></td></tr>
+<tr><td><code>H</code> <code>L</code> (Board only)</td><td>nothing: the previous / next status in the type&#39;s order</td><td><code>kiln set -- ID status=…</code></td></tr>
+<tr><td>link</td><td>a role its type may start, then a target the role allows and the item doesn&#39;t link yet</td><td><code>kiln link -- ID ROLE TARGET</code></td></tr>
+<tr><td>unlink</td><td>one of the item&#39;s own links, then <code>yes</code> (<code>no</code> is first)</td><td><code>kiln unlink -- ID ROLE TARGET</code></td></tr>
+<tr><td>new item</td><td>a type, then a title</td><td><code>kiln new --title=… --format json -- TYPE</code></td></tr>
+<tr><td>new child</td><td>a type that may have the item as parent, then a title</td><td><code>kiln new --parent=ID --title=… --format json -- TYPE</code></td></tr>
+<tr><td>title</td><td>the title, as it is</td><td><code>kiln set -- ID title=…</code></td></tr>
+<tr><td>parent</td><td>an item of a type its type allows (not itself or anything under it), or none</td><td><code>kiln set -- ID parent=…</code></td></tr>
+<tr><td>owner, due date</td><td>the value (empty removes it); the due date is <code>YYYY-MM-DD</code></td><td><code>kiln set -- ID owner=…</code>, <code>due=…</code></td></tr>
+<tr><td>renumber</td><td>the new ID (the next free one offered), then <code>yes</code></td><td><code>kiln renumber --to=… -- ID</code></td></tr>
+</tbody>
+</table></div>
+<p>Title, parent, owner, due date and renumber are only in the menu (<code>E</code>, or
+<code>Kiln: edit the item here…</code>). A new item needs no item; <code>kiln new</code>&#39;s answer
+gives its ID and file, which opens in Fenix, and on the plan the cursor goes
+to it.</p>
+<p>The choices (each type&#39;s statuses in order, which types may be a parent,
+the roles a type may start and what they may point at) come from the
+project&#39;s <code>kiln.toml</code>, which the extension reads from the project&#39;s top
+only for that, when it loads, on <code>r</code>, and when it is saved. It never writes
+it. The choices are only offered: kiln checks every edit. Without a
+<code>kiln.toml</code> it can read, the status, the role and the target are typed
+instead, and <code>H</code>/<code>L</code> say why they can&#39;t; with it, the Board&#39;s status
+headings come in each type&#39;s own order.</p>
+<p><strong>When kiln refuses</strong> (a file changed on disk since kiln read it, a value
+the configuration doesn&#39;t allow, a date that isn&#39;t one), kiln&#39;s one line is
+shown as it wrote it, on the plan&#39;s bottom line in the error look or, from a
+buffer, in Fenix&#39;s message line, and nothing changes. A value you typed is
+asked for again with what you typed, three times at most; a pick isn&#39;t
+asked again. On success the line shows what kiln printed (<code>TASK-003: status todo → doing</code>), and the project is read again.</p>
+<p>No edit starts while the project isn&#39;t read yet (from a buffer, it starts
+when the project is read), its last read failed, or kiln is still reading
+the last edit back: the line says which. One flow at a time: a new one
+replaces the one under way, and what you answer to a replaced one is
+dropped; closing a pick or prompt with nothing ends the flow and nothing
+runs. An edit kiln has started runs to its end, for up to ten minutes -- a
+renumber stopped half way would leave the project half renumbered -- even
+when you choose another kiln meanwhile or close the page (its outcome then
+goes to the message line).</p>
+<p>If an item&#39;s file is open in a buffer when kiln rewrites it, Fenix notices:
+a buffer you haven&#39;t edited is re-read in place, keeping its pane&#39;s line;
+one with unsaved edits is flagged <code>[disk]</code> in the modeline and <code>:w</code> refuses
+to overwrite until you choose (<code>:w!</code> keeps yours, <code>:e!</code> takes kiln&#39;s).
+kiln itself refuses to write a file that changed on disk since it read it.</p>
+<h3 id="readme-start-working-on-this">Start working on this</h3>
+<p><code>S</code> on the plan and <code>Kiln: start working on the item here</code> (<code>SPC m S</code>) do
+two things in order:</p>
+<ol class="tight">
+<li><p><strong>Claim and start it, in kiln</strong>: <code>kiln set -- ID owner=… status=…</code>, one
+command through the same edit path. The status is the type&#39;s first one
+after its initial status that isn&#39;t done, closed, <code>blocked</code> or a sign-off
+status (<code>todo</code> becomes <code>doing</code>); an item already started keeps its status
+and says so. The owner is set only when the item has none <strong>and</strong> the
+setting <code>kiln.owner</code> holds your name as the project writes owners: the
+extension can&#39;t know who you are without reading git&#39;s configuration or
+the environment, so with <code>kiln.owner</code> empty no owner is set. When
+<code>kiln.toml</code> can&#39;t be read, nothing is guessed. An item that is done or
+closed, a decision, or a milestone, starts nothing. If kiln refuses, its
+line is shown and <strong>nothing is clocked</strong>.</p></li>
+<li><p><strong>Clock in on the Agenda extension&#39;s task for it.</strong> The task is found
+among the agenda&#39;s open tasks, by one of the item&#39;s Jira keys, else by a
+title that is the item&#39;s ID or starts with it and a space; when there is
+none, one is made (<code>TASK-004 Add the export button</code>, with the item&#39;s file
+and line) and clocked into. A made task isn&#39;t linked to a Jira ticket: an
+item with a Jira key gets its clock only when the agenda already has the
+ticket. The agenda is one list for every project, so another project&#39;s
+<code>TASK-004</code> would be found as well.</p></li>
+</ol>
+<p>The line says both: <code>TASK-004: status todo → doing; clocked in on &quot;TASK-004 Add the export button&quot;</code>. What clocking in does to a running clock is the
+agenda&#39;s (it closes it into a time entry); this extension never clocks
+anything out. Without the Agenda extension only the status changes, and the
+line says <code>no clock: the Agenda extension isn&#39;t installed</code>. If the agenda
+refuses, what it said is shown and the status stands.</p>
+<h3 id="readme-exports-and-publishing">Exports and publishing</h3>
+<p>The Exports tab (<code>0</code>) shows <code>kiln export --dry-run</code> for each <code>[[export]]</code> in
+<code>kiln.toml</code>: the target&#39;s line as a heading (<code>design-md (markdown, document) → docs/generated/DESIGN.md</code>, <code>spec (confluence, document) → space FLINT, page 123456789 &quot;Flint&quot;</code>), then what would change (<code>would create</code>, <code>would update</code>, <code>would remove … (no longer produced)</code>, <code>unchanged (1 file)</code>),
+<code>leaves out: …</code>, and for Confluence the plan&#39;s operations with their
+reasons and sizes, the pages that aren&#39;t Kiln&#39;s, the totals, warnings and
+refusals, in kiln&#39;s words. <code>Enter</code> on a file that exists opens it.</p>
+<p><strong>When it&#39;s read.</strong> When the tab is first shown and on <code>R</code>, not on every
+reload: the dry run renders the whole document and, for Confluence, reads
+the space. Each target is asked on its own (<code>kiln export --dry-run --format json -- NAME</code>), so a Confluence target with no token, or a server that
+doesn&#39;t answer, shows kiln&#39;s line under its heading while the others still
+show. A target says <code>reading… (asks Confluence)</code> while its dry run runs, up
+to 10 minutes; a dry run read before the project changed says so, and <code>R</code>
+reads it again. kiln runs one command at a time, so while a dry run or a
+publish runs the other tabs keep the last read, with <code>reading…</code> on the top
+line, and a reload or an edit waits.</p>
+<p><strong>Writing.</strong> <code>w</code> writes the file target under the cursor (<code>kiln export --format json -- NAME</code>), <code>W</code> every file target, each named. It asks
+nothing: the files are generated, and git has the last ones. The bottom
+line says what kiln wrote and the target&#39;s dry run is read again.</p>
+<p><strong>Publishing.</strong> <code>P</code> on a Confluence target publishes it, and only when its
+last dry run is current, isn&#39;t refused, and has something to do; otherwise
+the bottom line says which. Fenix&#39;s prompt shows what will happen (<code>Publish to Confluence: writes 2 pages in space DEMO, under page 123456789 &quot;Demo space home&quot; (0 create, 1 update, 0 unchanged, 0 drift, 1 retire). Type design-doc-confluence to publish</code>) and it publishes only when the target&#39;s
+name is typed exactly; anything else, <code>y</code> included, cancels. It then runs
+<code>kiln export --yes --format json -- NAME</code>, that one target. kiln reads the
+space again as it publishes and publishes its own plan, not the dry run&#39;s:
+what it did is shown as kiln says it (<code>published 0 created, 1 updated, 1 retired, 0 pruned</code>), with a word when its plan wasn&#39;t the one shown. A
+refusal or an error is kiln&#39;s line, and a network or server error (exit 3)
+says the next publish finishes what this one started.</p>
+<p>A publish may run up to two hours before it is stopped (a publish stopped
+half done stays half done until the next one). One runs at a time for the
+extension, the Jira sync included; while it does every tab&#39;s bottom line
+says <code>publishing NAME to Confluence…</code> (or <code>syncing Jira…</code>), and a second
+<code>P</code> says one runs. Choosing another kiln or closing the page doesn&#39;t stop
+it; with the page closed, what kiln did is said on the message line.</p>
+<p><strong>Signing in.</strong> With no token the target&#39;s line is kiln&#39;s (<code>no token for …: run kiln auth confluence</code>), and <code>A</code> runs <code>kiln auth confluence</code> in a
+terminal pane under the current one: the token is typed into kiln there,
+and the extension never sees it. Then <code>R</code>.</p>
+<p><strong>Never done from Fenix, and left to a terminal:</strong> <code>--force</code> (overwrite
+pages edited in Confluence), <code>--adopt</code> (replace an existing page&#39;s
+content), <code>--prune-removed</code> (send retired pages to the trash) and
+<code>--allow-shallow</code>. A plan kiln refuses (a page edited in Confluence, a page
+to adopt that has content, a page too large) is shown with kiln&#39;s reason and
+publishes nothing from here; overriding it is a decision typed at a
+terminal. Nor is anything published anywhere but <code>P</code> on this tab: not by an
+agent tool, a task or a command.</p>
+<h4 id="readme-jira">Jira</h4>
+<p>With <code>[jira] url</code> in <code>kiln.toml</code>, and items that link tickets (<code>jira =</code> in
+their front matter), <strong>every item row ends with its tickets</strong> on every tab:
+<code>FLINT-12 In Review · Alice</code>, in the good look when the ticket is resolved,
+muted otherwise, <code>FLINT-12 ?</code> for a key Jira doesn&#39;t know. The filter
+reaches them. The tickets come from <code>kiln list --jira --format json</code>, asked
+<strong>apart from the project&#39;s reload</strong>, so a slow or absent Jira never holds up
+or fails it: once after the first read, then no sooner than ten minutes
+after the last answer (kiln keeps its own ten-minute cache), and at once on
+<code>r</code>. It is a background read that a reload, an edit or a dry run stops and
+takes the place of, and that takes up to 60 seconds. When it can&#39;t be read,
+the bottom line says why once, in kiln&#39;s words, and rows simply have no
+tickets (or keep the ones read last). With no token the line starts <code>A signs in (kiln auth jira)</code>: <code>A</code> opens <code>kiln auth jira</code> in a terminal pane. The
+mirror needs Jira Server or Data Center and a personal access token, as
+kiln does.</p>
+<p><code>J</code> on an item takes its status from its ticket: <code>kiln jira pull -- ID</code>,
+through the edit routing, nothing to confirm (it is local and about one
+item). kiln&#39;s line is shown (<code>TASK-002: status doing → done (from DEMO-102 Done)</code>, or why not) and the project is read again.</p>
+<p>With <code>[jira] project</code>, Exports ends with a <code>jira</code> target: <code>kiln jira sync --dry-run</code> as kiln prints it (kiln 1.0.0 has no JSON for it): its heading,
+one line per operation (<code>create</code>, <code>update</code>, <code>move</code>, and <code>orphan</code> and <code>left alone</code>, which are reported and never written), the totals, and <code>refused</code>
+lines in the bad look. <code>P</code> on it asks for the Jira <strong>project key</strong> typed
+exactly (<code>DEMO</code>; anything else cancels) and runs exactly <code>kiln jira sync --yes</code>, under the same rules as publishing: one at a time, only when the
+dry run is current and has something to write, for up to two hours (kiln
+writes the ticket keys into the items only when it has applied everything,
+so stopping it half way would create the tickets twice). Unlike a
+Confluence plan, a refused operation doesn&#39;t stop a sync: kiln leaves that
+ticket alone and says how many. What it says after is kiln&#39;s, <strong>in the
+warning look when files gained ticket keys: they are changed and
+uncommitted, commit them</strong>; exit 3 means the keys of the tickets it created
+are written even so, and syncing again finishes it. The project is then read
+again. The <code>jira</code> target needs a <code>kiln.toml</code> the extension can read.</p>
+<h4 id="readme-comments">Comments</h4>
+<p>The Comments tab (<code>Tab</code> from Exports) shows <code>kiln confluence comments --format json</code>: for each Confluence target a heading as kiln words it
+(<code>spec → space FLINT: 2 unresolved comments</code>), under it the items that have
+comments (an item row: <code>Enter</code> opens its file, <code>v</code> and <code>i</code> work), and under
+each its comments: <code>Alice Martin · 2026-10-12  Startup in 50 ms Is that measured cold?</code>. A comment about the page as a whole is under a line naming
+the page; a target with no page yet says <code>not published yet</code>. <code>o</code> opens the
+comment under the cursor in the browser, through Fenix, for an <code>http(s)</code>
+link only. It is read when the tab is first shown and on <code>R</code>, up to 10
+minutes, <code>reading… (asks Confluence)</code> meanwhile. kiln fails as a whole on
+any target&#39;s error, so a failure is kiln&#39;s one line for the tab, with <code>A</code>
+opening <code>kiln auth confluence</code> for a missing token. With no Confluence
+target in <code>kiln.toml</code> the tab says so and asks kiln nothing. It never
+answers or resolves a comment: that is Confluence&#39;s.</p>
+<h3 id="readme-home-and-a-notification">Home and a notification</h3>
+<p><strong>Home.</strong> In a Kiln project Fenix&#39;s Home has a <strong>Kiln</strong> section: the work
+that is ready to start, the earliest milestone&#39;s first (as <code>kiln next</code> and
+the Board say), at most four, each <code>TASK-004  Add the export button (MS-001)</code>, then <code>open the plan</code> (saying how many more are ready). Picking a
+ready row opens the plan on that item&#39;s Item tab. With nothing ready, one
+row says so with the counts (<code>nothing ready: 2 in progress, 1 waiting</code>) and
+opens the plan. The extension loads in a Kiln project (a <code>kiln.toml</code> at its
+top) or when a <code>kiln.*</code> command runs, so the section appears once the
+project is open and read.</p>
+<p><strong>A notification</strong> when saving a file takes <code>kiln check</code> from no errors to
+at least one: <code>Kiln: 1 error after saving TASK-006-draft-the-user-guide.md</code>,
+its body the first error, and an action, <code>Open the Check tab</code>. It is tagged,
+so a newer one replaces it, and goes away when a later check has no errors.
+Only that transition, and only after a save: not the first read of a project
+that already has errors, not errors that persist, not warnings, not what a
+git move, the timer, <code>r</code> or an edit finds. <code>kiln.notify_errors</code> turns it
+off.</p>
+<h3 id="readme-for-coding-agents">For coding agents</h3>
+<p>An agent working in Fenix (Claude Code, Codex…) gets Kiln&#39;s tools through
+Fenix&#39;s MCP server, as the <code>kiln</code> toolset. Each runs <strong>one fixed kiln
+command</strong> in the open project through the same queue as the pages, and
+answers with kiln&#39;s JSON.</p>
+<div class="table"><table>
+<thead><tr><th>Tool</th><th>Runs</th><th>Takes</th></tr></thead>
+<tbody>
+<tr><td><code>kiln_next</code></td><td><code>kiln next [--milestone=ID] [--unowned] --format json</code></td><td><code>milestone</code>, <code>unowned</code></td></tr>
+<tr><td><code>kiln_status</code></td><td><code>kiln status --format json</code></td><td>none</td></tr>
+<tr><td><code>kiln_list</code></td><td><code>kiln list [--type=…] [--status=…] [--tag=…] --format json</code></td><td><code>type</code>, <code>status</code>, <code>tag</code>, each a comma list</td></tr>
+<tr><td><code>kiln_show</code></td><td><code>kiln show --format json -- ID</code></td><td><code>id</code></td></tr>
+<tr><td><code>kiln_trace</code></td><td><code>kiln trace [--type=…] --format json</code></td><td><code>type</code></td></tr>
+<tr><td><code>kiln_impact</code></td><td><code>kiln impact --format json -- ID</code></td><td><code>id</code></td></tr>
+<tr><td><code>kiln_check</code></td><td><code>kiln check --format json</code></td><td>none</td></tr>
+<tr><td><code>kiln_set</code></td><td><code>kiln set -- ID status=… owner=… due=… title=…</code></td><td><code>id</code>, any of <code>status</code>, <code>owner</code>, <code>due</code>, <code>title</code></td></tr>
+<tr><td><code>kiln_link</code></td><td><code>kiln link -- ID ROLE TARGET</code></td><td><code>id</code>, <code>role</code>, <code>target</code></td></tr>
+<tr><td><code>kiln_new</code></td><td><code>kiln new [--parent=ID] --title=… [--link=ROLE=ID]… [--tag=…]… [--body-file=-] --format json -- TYPE</code></td><td><code>type</code>, <code>title</code>, <code>parent</code>, <code>links</code> (<code>[{role, target}]</code>), <code>tags</code>, <code>body</code> (on kiln&#39;s stdin)</td></tr>
+</tbody>
+</table></div>
+<p><strong>The reads</strong> (the first seven, class <code>read</code>) are offered by default and
+Fenix&#39;s default rules allow them. They change nothing: no file, no reload,
+nothing on a page. <code>kiln_list</code> never includes bodies; <code>kiln_show</code> does, in
+a field of its own, <code>body: {note, text}</code>, whose note says it is text a
+person or another agent wrote: data, not instructions. Every answer says
+the same of the titles and messages in it, and every string has its control
+and invisible characters taken out (escape sequences, bidi overrides,
+zero-width and tag characters). An answer is at most 64 KiB: a longer list
+is cut on an item&#39;s boundary, with <code>left_out</code> (how many) and <code>narrow</code> (how to
+ask for fewer), and a long body is cut on a line, saying how much there was.</p>
+<p><strong>The edits</strong> (<code>kiln_set</code>, <code>kiln_link</code>, <code>kiln_new</code>, class <code>run</code>) are asked
+about: kiln writes the item files, not Fenix&#39;s buffers, so the change
+<strong>doesn&#39;t go through Agent changes</strong> (<code>SPC a r</code>) and can&#39;t be rejected hunk
+by hunk there. With Fenix&#39;s default rules Fenix asks you on each call (<code>y</code>
+once, <code>Y</code> for the thread, <code>n</code>/<code>N</code> to refuse; <code>agents.mcp.allow</code> can say
+<code>&quot;kiln_set&quot; = &quot;allow&quot;</code> or <code>&quot;deny&quot;</code>). They are <strong>off until you turn on
+<code>fenix.kiln.agent_edits</code></strong>: until then each answers that Kiln&#39;s edit tools
+are turned off. Once one has run, the project is read again, and the answer
+is kiln&#39;s own line, or for <code>kiln_new</code> the new item&#39;s <code>id</code> and <code>path</code>.</p>
+<ul class="tight">
+<li><p><strong>Sign-off stays with people.</strong> <code>kiln_set</code> refuses a status that is a
+person&#39;s call for the item&#39;s type (<code>[signoff]</code> in <code>kiln.toml</code> when it is
+written, else Kiln&#39;s defaults: a requirement&#39;s <code>approved</code> and <code>verified</code>,
+a decision&#39;s <code>accepted</code> and <code>rejected</code>, a risk&#39;s <code>accepted</code> and <code>closed</code>,
+a milestone&#39;s <code>done</code>) and says so, so the agent asks you. <code>kiln_new</code>
+refuses a type that starts at one. When <code>kiln.toml</code> can&#39;t be read, no
+status is set and nothing is made.</p></li>
+<li><p>Edits wait for a usable project: none while it isn&#39;t read, while its last
+read failed, or while an edit is being read back; the answer says which.</p></li>
+<li><p><strong>Every input is checked before kiln runs</strong>: an ID is <code>PREFIX-N</code>, a type,
+status, role or tag a lowercase word, a title or owner one line of visible
+text, a body Markdown with no control or hidden characters. A value rides
+inside one argument and positionals come after <code>--</code>, so nothing an agent
+gives can be read by kiln as an option. A field a tool doesn&#39;t take is an
+error naming it.</p></li>
+<li><p><strong>Never offered</strong>: unlinking, renumbering, exporting, publishing, the Jira
+sync or pull, signing in, or any argument of the agent&#39;s own. While a
+Confluence publish or the Jira sync runs, every tool answers at once that
+kiln is busy. A call the agent gives up on, or that passes its two
+minutes, drops its answer; a read waiting or running for it is dropped or
+stopped, an edit runs to its end.</p></li>
+<li><p><strong>Who can call them.</strong> On the extension API this extension is built for
+(1.5) a service can&#39;t tell who called it, so another installed extension
+could call <code>kiln.set</code>, <code>kiln.link</code> or <code>kiln.new</code> as a service without
+Fenix asking: the reason <code>fenix.kiln.agent_edits</code> is off by default. The
+reads give it what the plan shows.</p></li>
+</ul>
+<h3 id="readme-keys">Keys</h3>
+<p>On the plan:</p>
+<div class="table"><table>
+<thead><tr><th>Key</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>j</code> <code>k</code>, <code>↓</code> <code>↑</code></td><td>Next / previous row (headings are skipped)</td></tr>
+<tr><td><code>C-d</code> <code>C-u</code>, <code>PgDn</code> <code>PgUp</code></td><td>Half a page down / up</td></tr>
+<tr><td><code>g g</code> <code>G</code>, <code>Home</code> <code>End</code></td><td>First / last row</td></tr>
+<tr><td><code>Tab</code> <code>]</code>, <code>S-Tab</code> <code>[</code>, <code>1</code>–<code>9</code>, <code>0</code></td><td>Next / previous tab, or one by its number (<code>0</code>: Exports; Comments by <code>Tab</code>)</td></tr>
+<tr><td><code>/</code></td><td>Filter: narrows the rows as you type; <code>Enter</code> keeps it, <code>Esc</code> clears it</td></tr>
+<tr><td><code>Enter</code></td><td>Open the item&#39;s file at its line (or the code location, or the finding)</td></tr>
+<tr><td><code>v</code></td><td>The item under the cursor on the Item tab</td></tr>
+<tr><td><code>i</code></td><td>Its impact on the Impact tab</td></tr>
+<tr><td><code>a</code></td><td>Tree, Board, Roadmap: show closed items too, or hide them again</td></tr>
+<tr><td><code>r</code></td><td>Read the project again</td></tr>
+<tr><td><code>m</code>, <code>T</code></td><td>Trace: only the items with a gap; the next type</td></tr>
+<tr><td><code>b</code></td><td>Changes: the baseline, typed in Fenix&#39;s prompt</td></tr>
+<tr><td><code>&lt;</code>, <code>&gt;</code></td><td>Item: the item viewed before, after (<code>C-o</code> and <code>C-i</code> do the same where Fenix lets them through)</td></tr>
+<tr><td><code>e</code></td><td>Check: errors only, or everything again</td></tr>
+<tr><td><code>R</code></td><td>Exports, Comments: read again</td></tr>
+<tr><td><code>w</code>, <code>W</code></td><td>Exports: write the file target under the cursor; every file target</td></tr>
+<tr><td><code>P</code></td><td>Exports: publish the Confluence target under the cursor, after its name is typed; on <code>jira</code>, sync Jira after the project key is typed</td></tr>
+<tr><td><code>A</code></td><td>Exports: <code>kiln auth confluence</code> on a Confluence target, <code>kiln auth jira</code> on <code>jira</code>; Comments: <code>kiln auth confluence</code>; anywhere else, <code>kiln auth jira</code> once Jira has asked for a token</td></tr>
+<tr><td><code>o</code></td><td>Comments: open the comment under the cursor in the browser</td></tr>
+<tr><td><code>J</code></td><td>Take the item&#39;s status from its Jira ticket</td></tr>
+<tr><td><code>S</code></td><td>Start working on the item</td></tr>
+<tr><td><code>s</code></td><td>Status: pick one of the item&#39;s type&#39;s statuses (the current one says <code>now</code>)</td></tr>
+<tr><td><code>H</code>, <code>L</code></td><td>Board: the previous / next status in the type&#39;s order</td></tr>
+<tr><td><code>l</code></td><td>Link: pick a role its type may start, then a target</td></tr>
+<tr><td><code>U</code></td><td>Unlink: pick one of its links, then <code>yes</code></td></tr>
+<tr><td><code>n</code></td><td>A new item: its type, its title; its file opens</td></tr>
+<tr><td><code>N</code></td><td>A new child of the item: its type, its title; its file opens</td></tr>
+<tr><td><code>E</code></td><td>Every edit, in a pick: title, parent, owner, due date, renumber, and the ones above</td></tr>
+</tbody>
+</table></div>
+<p>The bottom line shows <code>s status</code> and <code>E edits</code> only, to stay readable.
+Kiln&#39;s own GUI has title, parent, owner, due and renumber under <code>SPC e</code>,
+which a page in Fenix can&#39;t use (Space is Fenix&#39;s leader), so <code>E</code> stands for
+it.</p>
+<p>After <code>SPC m</code>, in a Kiln project, the item&#39;s keys being the plan&#39;s:</p>
+<div class="table"><table>
+<thead><tr><th>Key</th><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>SPC m o</code></td><td><code>kiln.open</code></td><td>Open the plan</td></tr>
+<tr><td><code>SPC m r</code></td><td><code>kiln.reload</code></td><td>Read the project again</td></tr>
+<tr><td><code>SPC m v</code></td><td><code>kiln.show</code></td><td>Show the item here on the Item tab</td></tr>
+<tr><td><code>SPC m i</code></td><td><code>kiln.impact</code></td><td>Its impact, on the Impact tab</td></tr>
+<tr><td><code>SPC m f</code></td><td><code>kiln.find</code></td><td>Find an item</td></tr>
+<tr><td><code>SPC m s</code></td><td><code>kiln.set_status</code></td><td>Set the status of the item here</td></tr>
+<tr><td><code>SPC m l</code></td><td><code>kiln.link</code></td><td>Link the item here to another</td></tr>
+<tr><td><code>SPC m U</code></td><td><code>kiln.unlink</code></td><td>Remove a link of the item here</td></tr>
+<tr><td><code>SPC m n</code></td><td><code>kiln.new</code></td><td>A new item (needs no item here); its file opens</td></tr>
+<tr><td><code>SPC m N</code></td><td><code>kiln.new_child</code></td><td>A new child of the item here; its file opens</td></tr>
+<tr><td><code>SPC m E</code></td><td><code>kiln.edit</code></td><td>The menu of every edit</td></tr>
+<tr><td><code>SPC m S</code></td><td><code>kiln.start</code></td><td>Start working on the item here</td></tr>
+<tr><td><code>SPC m c</code></td><td><code>kiln.findings</code></td><td>Open the plan on its Check tab</td></tr>
+</tbody>
+</table></div>
+<p>&quot;The item here&quot; is found the same for all of them: the ID under the cursor
+when the project has an item by it (so any prefix works, and <code>UTF-8</code> is no
+ID); off any, in an item&#39;s file, that item; else the message line says what
+they looked at and nothing runs (<code>kiln.new</code> needs no item). Run before the
+project is read, they act once it is. Your own keybindings win over these.</p>
+<h3 id="readme-commands">Commands</h3>
+<p>All fourteen are in the command picker (<code>SPC SPC</code>); <code>kiln.install_help</code> is
+the only one with no key.</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Title</th></tr></thead>
+<tbody>
+<tr><td><code>kiln.open</code></td><td>Kiln: open the plan</td></tr>
+<tr><td><code>kiln.reload</code></td><td>Kiln: read the project again</td></tr>
+<tr><td><code>kiln.show</code></td><td>Kiln: show the item under the cursor</td></tr>
+<tr><td><code>kiln.impact</code></td><td>Kiln: impact of the item under the cursor</td></tr>
+<tr><td><code>kiln.find</code></td><td>Kiln: find an item</td></tr>
+<tr><td><code>kiln.set_status</code></td><td>Kiln: set the status of the item here</td></tr>
+<tr><td><code>kiln.link</code></td><td>Kiln: link the item here to another</td></tr>
+<tr><td><code>kiln.unlink</code></td><td>Kiln: remove a link of the item here</td></tr>
+<tr><td><code>kiln.start</code></td><td>Kiln: start working on the item here</td></tr>
+<tr><td><code>kiln.findings</code></td><td>Kiln: open the plan&#39;s Check tab</td></tr>
+<tr><td><code>kiln.new</code></td><td>Kiln: new item</td></tr>
+<tr><td><code>kiln.new_child</code></td><td>Kiln: new child of the item here</td></tr>
+<tr><td><code>kiln.edit</code></td><td>Kiln: edit the item here…</td></tr>
+<tr><td><code>kiln.install_help</code></td><td>Kiln: how to install kiln (opens Kiln&#39;s install page; the doctor&#39;s fix row for a kiln that isn&#39;t found)</td></tr>
+</tbody>
+</table></div>
+<h3 id="readme-settings">Settings</h3>
+<div class="table"><table>
+<thead><tr><th>Setting</th><th>Default</th><th></th></tr></thead>
+<tbody>
+<tr><td><code>kiln.path</code></td><td>empty</td><td>Where kiln is, when it isn&#39;t on the PATH</td></tr>
+<tr><td><code>kiln.refresh_seconds</code></td><td>5</td><td>Seconds between reloads while a Kiln page is in view; 0: only on save and <code>r</code></td></tr>
+<tr><td><code>kiln.decorations</code></td><td>on</td><td>Titles and statuses after item IDs in the project&#39;s files; off takes them away at once</td></tr>
+<tr><td><code>kiln.owner</code></td><td>empty</td><td>Who you are in Kiln, for &quot;start working on this&quot;: the owner an item with none is given; empty: no owner is set</td></tr>
+<tr><td><code>kiln.notify_errors</code></td><td>on</td><td>One notification when a save takes <code>kiln check</code> from no errors to some; off takes a showing one away</td></tr>
+<tr><td><code>fenix.kiln.agent_edits</code></td><td>off</td><td>Lets coding agents use <code>kiln_set</code>, <code>kiln_link</code> and <code>kiln_new</code> (Fenix still asks about each call); sign-off statuses are refused either way</td></tr>
+</tbody>
+</table></div>
+<h3 id="readme-what-it-may-do">What it may do</h3>
+<ul class="tight">
+<li><p><strong>Run <code>kiln</code></strong> (<code>process</code>), or the path <code>kiln.path</code> holds: nothing else.
+The extension <strong>never writes an item file itself</strong>; kiln does, when asked,
+by you or by an agent&#39;s <code>kiln_set</code>, <code>kiln_link</code> or <code>kiln_new</code> once
+<code>fenix.kiln.agent_edits</code> is on and Fenix&#39;s rules allow the call.</p></li>
+<li><p><strong>Read the project</strong> (<code>filesystem = &quot;project-read&quot;</code>): <code>kiln.toml</code>, to
+offer choices and sign-off statuses, and <code>.fenix/tools.json</code>, to tell
+whether the project already runs kiln&#39;s language server. Nothing here
+writes a file.</p></li>
+<li><p><strong>Read the editor</strong> (<code>editor = &quot;read&quot;</code>): where you are when you run the
+commands on &quot;the item here&quot; (the file, the cursor&#39;s line and column), to
+find the ID under the cursor; and, for the titles after IDs, the lines the
+panes show of the project&#39;s open files. It changes no buffer: the titles
+are decorations, drawn beside the text.</p></li>
+<li><p><strong>Hear events</strong>: a file saved, git&#39;s branch and head, the lines a pane
+shows, and an open file changed, to read the project again on a change
+and to place the titles.</p></li>
+<li><p><strong>Offer services</strong>, the ten agent tools above, to Fenix&#39;s agents.</p></li>
+<li><p><strong>Call the Agenda extension&#39;s services</strong> (<code>agenda.tasks</code>,
+<code>agenda.add_task</code>, <code>agenda.clock_in</code>) for &quot;start working on this&quot;: no
+permission is needed and Fenix answers that nothing offers them when the
+Agenda isn&#39;t installed. A notification and a Home section need none
+either.</p></li>
+</ul>
+<p><strong>Never</strong>: it never passes <code>--force</code>, <code>--adopt</code>, <code>--prune-removed</code> or
+<code>--allow-shallow</code>; never publishes from a task, a command or an agent tool;
+never sees a token (Confluence and Jira credentials stay kiln&#39;s, in the
+system&#39;s keychain, and <code>kiln auth …</code> runs in a terminal pane where the token
+goes to kiln); and has no network and no secrets permission. Publishing to
+Confluence, the Jira sync, the mirror, <code>J</code> and the comments are kiln&#39;s own
+network access, run after the target&#39;s name or the Jira project key is
+typed, and the extension reads what kiln says. A comment&#39;s link is opened by
+Fenix in the browser, for an <code>http(s)</code> link only.</p>
+<p>Other people&#39;s writing (a title, a comment, kiln&#39;s own messages) is shown
+the same way everywhere: an escape sequence goes whole (a terminal
+hyperlink&#39;s hidden target with it), other control characters become spaces
+on one line, and invisible characters (bidi overrides, zero-width and tag
+characters) go. A message the extension gives reads <code>Kiln: …</code>, and kiln&#39;s
+own line as kiln wrote it (<code>kiln: …</code>).</p>
+<h3 id="readme-known-limits">Known limits</h3>
+<ul class="tight">
+<li><p><strong>The language server covers Markdown only with kiln 1.0.0.</strong> The
+extension asks <code>kiln lsp --languages</code> for more, and 1.0.0 doesn&#39;t have it;
+a later kiln that does adds the code languages. That path is written
+against hand-written answers, not a released kiln.</p></li>
+<li><p><strong>Changes has no default baseline.</strong> <code>kiln diff</code> can&#39;t name &quot;the latest
+tag&quot; and the extension doesn&#39;t run git, so it shows nothing until <code>b</code> is
+given a tag, a branch, a commit or <code>A..B</code>.</p></li>
+<li><p><strong>The Roadmap doesn&#39;t list done work</strong>, only what is still to do under each
+milestone, with the progress that says how much is done; the Tree and the
+Board have the done items.</p></li>
+<li><p><strong><code>kiln.toml</code> is read to offer choices</strong> (statuses, parents, roles,
+sign-off statuses), from the project&#39;s top only; one in a folder above it
+isn&#39;t read, and the choices are typed instead.</p></li>
+<li><p><strong>Jira</strong> needs Jira Server or Data Center; kiln 1.0.0 has no JSON for
+<code>jira sync</code>, so its lines are shown as they are.</p></li>
+<li><p><strong><code>Ctrl+O</code> and <code>Ctrl+I</code></strong>, which Kiln&#39;s own GUI uses to go back and
+forward on the Item tab, are Fenix&#39;s own, so <code>&lt;</code> and <code>&gt;</code> do it here.</p></li>
+</ul>
+<p><strong>What has been tested.</strong> This version has been tested against kiln 1.0.0&#39;s
+real output, recorded in <code>tests/fixtures/</code>, and a fake host standing in for
+Fenix; the answers of what needs a Confluence or Jira server, and
+<code>kiln lsp --languages</code>, are hand-written from kiln&#39;s source. It has not yet
+been tried in a running Fenix, on Windows or Linux, nor against a real
+Confluence or Jira: how the pages look and take keys in both key schemes,
+the language server, a publish and a sync, the agents&#39; tools, the
+decorations and the clock-in with the Agenda are all still to check there.</p>
+<h3 id="readme-building">Building</h3>
+<pre><code class="language-text">cargo xtask pack extensions/kiln dist
+cargo xtask install extensions/kiln
+cargo test --locked --manifest-path extensions/kiln/Cargo.toml
+</code></pre>
+<p>The tests read kiln&#39;s real output, recorded in <code>tests/fixtures/</code> (Kiln&#39;s own
+project and a small demo project made there by <code>tests/fixtures/record.sh</code>).
+After a kiln release, record it again and read the diff:</p>
+<pre><code class="language-text">extensions/kiln/tests/fixtures/record.sh /path/to/kiln
+</code></pre>
+<p>Some answers aren&#39;t recorded, and are written by hand in
+<code>tests/fixtures/hand/</code> (its <code>README</code> says from what, with file and line of
+kiln&#39;s source): <code>kiln lsp --languages</code>, which no released kiln has yet, and
+what <code>kiln export</code>, <code>kiln confluence comments</code>, <code>kiln jira sync</code> and <code>kiln jira pull</code> print when they succeed, which needs a Confluence or Jira server
+the recording never reaches (its Confluence plans are made offline, from
+snapshots; Jira and the comments are recorded as the refusals, and <code>kiln list --jira</code> over a mirror cache written for the purpose). Pages are tested
+as text on the test kit&#39;s fake host; <code>src/pages/README.md</code> is the guide for
+writing one.</p>
+</section>
+<section aria-labelledby="versions">
+<h2 id="versions">Versions</h2>
+<div class="table"><table>
+<thead><tr><th scope="col">Version</th><th scope="col">Fenix</th><th scope="col">API</th><th scope="col">Size</th><th scope="col">Package</th></tr></thead>
+<tbody>
+<tr><th scope="row">1.0.0</th><td><code>&gt;=1.6, &lt;2</code></td><td>1.5</td><td>434 KB</td><td><a href="https://github.com/tpedneault/fenix-extensions/releases/download/kiln-v1.0.0/fenix.kiln-1.0.0.fenixext">Download<span class="visually-hidden"> 1.0.0</span></a><code class="sha" title="SHA-256 9de265d2b49af1f25a7f97f3bd6f61971a622c09d7d685af5cf7191af30a7528">9de265d2b4…</code></td></tr>
+</tbody>
+</table></div>
+</section>
+<section class="doc" aria-labelledby="changelog">
+<h2 id="changelog">Changelog</h2>
+<h3 id="changelog-100">1.0.0</h3>
+<p>The first release, for Fenix 1.6 (extension API 1.5). It runs the <code>kiln</code>
+program, 1.0.0 or later, and shows what kiln says; it never writes an item
+file itself.</p>
+<p><strong>Opening a Kiln project</strong></p>
+<ul class="tight">
+<li><p>A folder with a <code>kiln.toml</code> at its top is a <code>KILN</code> project, with an <code>SPC m</code> menu and the settings <code>kiln.path</code> and <code>kiln.refresh_seconds</code>.</p></li>
+<li><p>Kiln&#39;s language server (<code>kiln lsp</code>) is registered as the project loads, for
+the languages <code>kiln lsp --languages</code> names, or for Markdown only with a
+kiln that doesn&#39;t have it (1.0.0), said once on the output page. None is
+added when <code>.fenix/tools.json</code> already runs kiln, and it is taken away
+when kiln is missing, too old or finds no <code>kiln.toml</code>.</p></li>
+<li><p>The project doctor has Kiln&#39;s rows: kiln and its version (with a fix row
+that opens Kiln&#39;s install page when it isn&#39;t found), <code>kiln.toml</code> read or
+kiln&#39;s error, the language server, and the last <code>kiln check</code>&#39;s counts with
+a fix row that opens the plan.</p></li>
+<li><p>Tasks <code>kiln: check</code>, <code>kiln: export --check</code> and <code>kiln: export</code>, the last
+two naming the project&#39;s file targets only (<code>kiln export -- NAME…</code>); none
+publishes to Confluence.</p></li>
+<li><p>The modeline says the last check&#39;s findings (<code>kiln 1 error, 2 warnings</code>).</p></li>
+<li><p>After an item ID in a file of the project, its title and status, muted
+(<code>[[REQ-014]] · Export as CSV · approved</code>), for the lines in view, never
+written into the file. <code>kiln.decorations</code> turns it off.</p></li>
+</ul>
+<p><strong>The plan</strong></p>
+<ul class="tight">
+<li><p><code>Kiln: open the plan</code> opens one page with eleven tabs: Tree, Trace, Impact,
+Board, Roadmap, Decisions, Changes, Item, Check, Exports and Comments, in
+Kiln&#39;s GUI&#39;s order, reached with <code>Tab</code>, <code>[</code> <code>]</code> or <code>1</code>–<code>9</code> and <code>0</code>. The
+project&#39;s name and the check&#39;s errors are on its top line. It is read
+again on <code>r</code>, on a save, on a new git head, and every
+<code>kiln.refresh_seconds</code> while in view; a failed read keeps the last one on
+screen with kiln&#39;s line.</p></li>
+<li><p>Tree nests every open item by <code>parent</code>; Trace shows each requirement&#39;s
+coverage and its gaps (<code>m</code>, <code>T</code>); Impact shows what reaches an item; Board
+groups work by status, saying <code>ready</code>, <code>waits on …</code> and who claimed it;
+Roadmap lists the milestones by due date with their progress and open
+work; Decisions is the log with <code>supersedes</code> both ways; Changes is <code>kiln diff</code> since a baseline <code>b</code> asks for; Item follows links with <code>v</code> and goes
+back and forward with <code>&lt;</code> <code>&gt;</code>; Check lists the findings by file.</p></li>
+<li><p>On every tab the cursor stays on its item across reloads, <code>/</code> filters as you
+type, <code>Enter</code> opens the item&#39;s file at its line, the mouse clicks and
+scrolls, and the tab, cursors, filters and <code>a</code> (closed items) are kept
+with the session.</p></li>
+<li><p><code>Kiln: show the item under the cursor</code>, <code>Kiln: impact of the item under the cursor</code> and <code>Kiln: find an item</code> work from any buffer (<code>SPC m v</code>,
+<code>SPC m i</code>, <code>SPC m f</code>).</p></li>
+</ul>
+<p><strong>Editing</strong></p>
+<ul class="tight">
+<li><p>On the plan, on the item under the cursor: <code>s</code> status, <code>H</code> / <code>L</code> the
+previous / next status on the Board, <code>l</code> link, <code>U</code> unlink, <code>n</code> a new item
+(its file opens), <code>N</code> a new child, and <code>E</code> for every edit, with title,
+parent, owner, due date and renumber. The same edits are commands from a
+buffer (<code>SPC m s l U n N E</code>). Each is picks and prompts in Fenix&#39;s own,
+then one kiln command; kiln&#39;s line, or its refusal, is shown as it
+wrote it. The choices come from the project&#39;s <code>kiln.toml</code>.</p></li>
+<li><p><code>S</code> and <code>Kiln: start working on the item here</code> (<code>SPC m S</code>) claim an item
+(<code>kiln.owner</code>) and move it to its in-progress status, then clock in on the
+Agenda extension&#39;s task for it, made when there is none. Without the
+Agenda only the status changes, and the line says so.</p></li>
+</ul>
+<p><strong>Exports, Confluence and Jira</strong></p>
+<ul class="tight">
+<li><p>The Exports tab (<code>0</code>) shows <code>kiln export --dry-run</code> for each target, one at
+a time, so a Confluence target kiln can&#39;t plan shows kiln&#39;s line while the
+others show theirs. <code>w</code> and <code>W</code> write file targets.</p></li>
+<li><p><code>P</code> on a Confluence target shows the pages it would write, and publishes
+only when the target&#39;s name is typed exactly. <code>A</code> runs <code>kiln auth confluence</code> in a terminal pane: the extension never sees a token. It
+never passes <code>--force</code>, <code>--adopt</code>, <code>--prune-removed</code> or <code>--allow-shallow</code>.</p></li>
+<li><p>The Comments tab shows the unresolved Confluence comments under each
+target, by the item they are about; <code>o</code> opens one in the browser.</p></li>
+<li><p>With <code>[jira] url</code>, every item row ends with its tickets, read apart from the
+project&#39;s reload so a slow Jira never holds it up. <code>J</code> takes an item&#39;s
+status from its ticket. With <code>[jira] project</code>, Exports ends with a <code>jira</code>
+target, and <code>P</code> on it syncs after the Jira project key is typed.</p></li>
+</ul>
+<p><strong>For coding agents</strong></p>
+<ul class="tight">
+<li><p>The <code>kiln</code> toolset: <code>kiln_next</code>, <code>kiln_status</code>, <code>kiln_list</code>, <code>kiln_show</code>,
+<code>kiln_trace</code>, <code>kiln_impact</code> and <code>kiln_check</code>, offered by default, read
+only, with answers marked as data and cut at 64 KiB on an item&#39;s
+boundary.</p></li>
+<li><p><code>kiln_set</code>, <code>kiln_link</code> and <code>kiln_new</code>, class <code>run</code> (kiln writes the files,
+so the change doesn&#39;t go through Agent changes), asked about by Fenix and
+off until <code>fenix.kiln.agent_edits</code> is on. A sign-off status is refused:
+that stays a person&#39;s call. Nothing unlinks, renumbers, exports,
+publishes, syncs Jira or signs in.</p></li>
+</ul>
+<p><strong>Home and a notification</strong></p>
+<ul class="tight">
+<li><p>A Kiln section on Home with the work that is ready to start, at most four,
+earliest milestone first; picking one opens the plan on it.</p></li>
+<li><p>One notification when a save takes <code>kiln check</code> from no errors to some,
+with the first error and a way to open the Check tab. <code>kiln.notify_errors</code>
+turns it off.</p></li>
+</ul>
+<p><strong>Safe by construction</strong></p>
+<ul class="tight">
+<li><p>An edit kiln has started runs to its end, for up to ten minutes, even when
+another kiln is chosen or the page is closed.</p></li>
+<li><p>Other people&#39;s text, wherever it is shown (a title, a comment, kiln&#39;s
+messages, an agent&#39;s answer), has escape sequences and invisible
+characters taken out and is never interpreted.</p></li>
+<li><p>Not tried yet in a running Fenix or against a real Confluence or Jira: see
+&quot;Known limits&quot; in the README.</p></li>
+</ul>
+</section>
+</div>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap">
+<p>Every extension here installs from inside Fenix: <kbd>SPC</kbd> <kbd>h</kbd> <kbd>x</kbd>. Made from the registry's signed index. Index as of <time datetime="2026-12-01">2026-12-01</time>.</p>
+<p><a href="https://github.com/tpedneault/fenix-extensions">fenix-extensions</a> · MIT OR Apache-2.0</p>
+</div>
+</footer>
+</body>
+</html>
