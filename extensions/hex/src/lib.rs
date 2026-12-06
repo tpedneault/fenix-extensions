@@ -147,7 +147,14 @@ impl Extension for Hex {
         let Some(p) = self.pages.get(&page) else {
             return Page::new().line([pages::muted("Nothing here: the file is closed")]);
         };
-        p.render(width as usize, height as usize).to_page().more_keys(true).mouse(true)
+        let shown = p.render(width as usize, height as usize).to_page().more_keys(true).mouse(true);
+        // Naming Esc while there's something to clear has Fenix (1.7 on)
+        // give it to the page rather than close it.
+        if p.clearable() {
+            shown.key("Esc", "clear")
+        } else {
+            shown
+        }
     }
 
     fn page_key(&mut self, page: u64, key: Key) {

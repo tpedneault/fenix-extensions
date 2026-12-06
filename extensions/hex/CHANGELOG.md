@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0
+
+- Esc clears the selection and the match, as `x` does, on Fenix 1.7 and
+  later: the page asks Fenix for Esc while there's something to clear.
+  With nothing selected or found, Esc closes the page as before. On an
+  older Fenix, Esc still closes it and `x` clears.
+
 ## 1.1.0
 
 - For Fenix 1.5 (extension API 1.5): built against API 1.5, as the shared

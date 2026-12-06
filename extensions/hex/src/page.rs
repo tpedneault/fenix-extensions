@@ -180,6 +180,11 @@ pub struct HexPage {
 }
 
 impl HexPage {
+    /// Whether there's a selection or a match for Esc (or `x`) to clear.
+    pub fn clearable(&self) -> bool {
+        self.anchor.is_some() || self.found.is_some()
+    }
+
     pub fn new(full: &str, path: &str, input: Result<Input, String>) -> HexPage {
         HexPage {
             full: full.to_string(),
@@ -436,7 +441,9 @@ impl HexPage {
                 self.anchor = if self.anchor.is_some() { None } else { Some(cur) };
                 Action::Redraw
             }
-            Key::Char('x') => {
+            // Esc too, on a Fenix that gives it while there's something
+            // to clear (1.7 and on); before that, Esc closes the page.
+            Key::Char('x') | Key::Escape => {
                 self.anchor = None;
                 self.found = None;
                 Action::Redraw
@@ -724,7 +731,13 @@ mod tests {
         assert_eq!(p.key(Key::Char('y')), Action::Copy("48 65 6c 6c 6f".into(), "Copied 5 bytes as hex".into()));
         assert_eq!(p.key(Key::Char('Y')), Action::Copy("Hello".into(), "Copied 5 bytes as text".into()));
         assert_eq!(p.key(Key::Char('c')), Action::Copy("0x48, 0x65, 0x6c, 0x6c, 0x6f".into(), "Copied 5 bytes as code".into()));
+        assert!(p.clearable());
+        p.key(Key::Escape);
+        assert!(!p.clearable(), "Esc clears the selection");
+        p.key(Key::Char('v'));
+        assert!(p.clearable());
         p.key(Key::Char('x'));
+        assert!(!p.clearable());
         assert_eq!(p.key(Key::Char('y')), Action::Copy("6f".into(), "Copied 1 byte as hex".into()), "x clears the selection");
         p.key(Key::Char('G'));
         assert_eq!(p.key(Key::Char('y')), Action::Copy("ef".into(), "Copied 1 byte as hex".into()));
