@@ -50,9 +50,9 @@ a bigger one from its project.
 | `Y` | Copy it as text; what isn't UTF-8 as `�` |
 | `c` | Copy it as code: `0xde, 0xad, 0xbe, 0xef` |
 | `i` | Show or hide the inspector |
-| `x` | Clear the selection and the match |
+| `x`, Esc | Clear the selection and the match (Esc on Fenix 1.7 and later) |
 | `R` | Read the file again |
-| `q`, Esc | Close it |
+| `q`, Esc | Close it (Esc only when nothing's selected or found) |
 
 With the mouse: a click puts the cursor on a byte (in hex or in the
 text), a drag selects, Shift with a click selects to it, and the wheel
