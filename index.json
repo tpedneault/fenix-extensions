@@ -1958,6 +1958,45 @@
       "repository": "https://github.com/tpedneault/fenix-extensions"
     },
     {
+      "id": "fenix.gitlab-issues",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "fenix": ">=1.5, <2",
+          "runtime": "wasm",
+          "url": "https://github.com/tpedneault/fenix-extensions/releases/download/gitlab-issues-v1.0.0/fenix.gitlab-issues-1.0.0.fenixext",
+          "sha256": "4e19876d24870d4d6ee5b6a00c99990dd092d51b2b3ff9e7523d20305c0279df",
+          "size": 229564,
+          "dependencies": {},
+          "categories": [
+            "tools"
+          ],
+          "api": "1.5",
+          "permissions": {
+            "filesystem": "project-read",
+            "network": [
+              "${setting:gitlab.base_url}"
+            ],
+            "process": [
+              "git"
+            ],
+            "secrets": [
+              "gitlab.token"
+            ],
+            "settings": [
+              "gitlab"
+            ]
+          }
+        }
+      ],
+      "name": "GitLab Issues",
+      "description": "GitLab's issues, on gitlab.com or your own: your searches, an issue with its comments, a new issue from the project's templates, a branch started from one -- and the agenda kept in step with them",
+      "categories": [
+        "tools"
+      ],
+      "repository": "https://github.com/tpedneault/fenix-extensions"
+    },
+    {
       "id": "fenix.go",
       "versions": [
         {
