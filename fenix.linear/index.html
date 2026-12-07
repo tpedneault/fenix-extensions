@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear · Fenix extensions</title>
+<meta name="description" content="Your Linear issues: a team&#39;s cycle and backlog, an issue with its comments, a new-issue form, a branch started from an issue -- and Linear for the agenda and for coding agents">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<div class="wrap bar">
+<a class="brand" href="../index.html"><svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><polygon points="8,45 16,45 16,7 8,11" fill="#D63A2F"/><polygon points="16,15 40,3 40,11 16,23" fill="#FF6A3D"/><polygon points="16,29 32,21 32,29 16,37" fill="#FFB547"/></svg><span class="word">fenix</span><span class="sub">extensions</span></a>
+<nav aria-label="Elsewhere"><a href="https://github.com/tpedneault/fenix">Fenix</a><a href="https://github.com/tpedneault/fenix-extensions">Source</a></nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All extensions</a></nav>
+<div class="head">
+<h1>Linear</h1>
+<p class="id"><code>fenix.linear</code></p>
+<p class="lead">Your Linear issues: a team&#39;s cycle and backlog, an issue with its comments, a new-issue form, a branch started from an issue -- and Linear for the agenda and for coding agents</p>
+<ul class="tags" aria-label="Categories"><li><a href="../index.html?category=tools">Tools</a></li></ul>
+</div>
+<div class="layout">
+<aside class="facts" aria-labelledby="facts-h">
+<h2 id="facts-h">At a glance</h2>
+<dl>
+<dt>Latest version</dt><dd>1.0.0</dd>
+<dt>Needs Fenix</dt><dd>1.5 or later, before 2 <code>&gt;=1.5, &lt;2</code></dd>
+<dt>Extension API</dt><dd>1.5 <span class="gloss">– a Fenix that offers it or a later 1.x runs it</span></dd>
+<dt>What it is</dt><dd>Code, run in Fenix&#39;s sandbox (WebAssembly)</dd>
+<dt>Download</dt><dd>309 KB</dd>
+<dt>Repository</dt><dd><a href="https://github.com/tpedneault/fenix-extensions">github.com/tpedneault/fenix-extensions</a></dd>
+<dt>Source</dt><dd><a href="https://github.com/tpedneault/fenix-extensions/tree/main/extensions/linear">extensions/linear</a></dd>
+</dl>
+</aside>
+<div class="content">
+<section aria-labelledby="install">
+<h2 id="install">Install</h2>
+<ol class="steps">
+<li>In Fenix, press <kbd>SPC</kbd> <kbd>h</kbd> <kbd>x</kbd> to open the Extensions page.</li>
+<li>Search for <strong>Linear</strong>, and install it. Fenix shows what it may do before it installs anything.</li>
+</ol>
+<p class="aside">Or <a href="https://github.com/tpedneault/fenix-extensions/releases/download/linear-v1.0.0/fenix.linear-1.0.0.fenixext">download the package</a> and run <code>fenix --install-extension fenix.linear-1.0.0.fenixext</code>.</p>
+</section>
+<section aria-labelledby="permissions">
+<h2 id="permissions">What it may do</h2>
+<p>Fenix holds it to these, and shows them before installing it. Everything else is closed to it.</p>
+<dl class="perms">
+<div><dt>Runs these programs on your computer</dt><dd><ul class="chips"><li><code>git</code></li></ul></dd></div>
+<div><dt>Makes web (HTTP) requests to these hosts</dt><dd><ul class="chips"><li><code>api.linear.app</code></li></ul></dd></div>
+<div><dt>Reads the files in your project</dt></div>
+<div><dt>Reads and keeps secrets in Fenix&#39;s secret store, under these keys</dt><dd><ul class="chips"><li><code>linear.token</code></li></ul></dd></div>
+</dl>
+</section>
+<section class="doc" aria-labelledby="readme">
+<h2 id="readme">About</h2>
+<p>Your <a href="https://linear.app">Linear</a> issues in Fenix: a page with your issues, a
+team&#39;s active cycle and backlog and a typed filter; an issue with its
+comments; a new-issue form; a branch started from an issue -- and Linear for
+<a href="https://github.com/tpedneault/fenix-extensions/blob/main/extensions/agenda">the agenda</a> and for coding agents.</p>
+<h3 id="readme-getting-started">Getting started</h3>
+<ol class="tight">
+<li><p>In Linear: <strong>Settings, Security &amp; access, Personal API keys</strong>, make a key.
+Name it for Fenix. (A personal key can do what you can do: it sees the
+workspaces and teams you&#39;re in, and can read, create and change issues
+and comments as you. It can&#39;t be narrowed. Revoke it there any time.)</p></li>
+<li><p>In Fenix, on the settings page (<code>SPC ,</code>, or <code>Ctrl+,</code> with standard keys),
+under Linear, set <strong>API key</strong>. It&#39;s kept in the system&#39;s keychain, never
+in <code>settings.toml</code> (where there&#39;s no keychain, Fenix says so, and it is
+there as plain text). <code>FENIX_LINEAR_TOKEN</code> in the environment wins.</p></li>
+<li><p><code>SPC o w w</code> opens the page.</p></li>
+</ol>
+<p><strong>OAuth isn&#39;t supported.</strong> Linear&#39;s OAuth needs a client registered with its
+own secret, which an extension can&#39;t keep: a personal API key is the way in,
+and it&#39;s sent as Linear asks for one (<code>Authorization: &lt;key&gt;</code>).</p>
+<h3 id="readme-the-page">The page</h3>
+<p>Views on the left: <strong>My issues</strong> and <strong>Created by me</strong> (not finished), each
+team&#39;s <strong>Active cycle</strong> and <strong>Backlog</strong> (set <code>linear.teams</code> to list only
+some), and <strong>Filter</strong>, the typed one. Moving past the last issue asks Linear
+for the next page.</p>
+<p>An issue has the same keys on the list and on its own page, the ones the Jira
+page and the agenda&#39;s tasks have where the action is the same:</p>
+<div class="table"><table>
+<thead><tr><th>Key</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td><code>j</code> <code>k</code> <code>g</code> <code>G</code></td><td>move</td></tr>
+<tr><td><code>l</code>, <code>Enter</code></td><td>open the issue (<code>Enter</code>: its task, when it&#39;s in your agenda)</td></tr>
+<tr><td><code>h</code>, <code>Esc</code></td><td>back</td></tr>
+<tr><td><code>s</code></td><td>move it to another state: one row for each of its team&#39;s workflow states, in the order of Linear&#39;s board (triage, backlog, unstarted, started, completed, canceled)</td></tr>
+<tr><td><code>p</code></td><td>priority: Urgent, High, Medium, Low, No priority</td></tr>
+<tr><td><code>A</code></td><td>assign it to a member of its team, or no one</td></tr>
+<tr><td><code>u</code></td><td>due date, <code>YYYY-MM-DD</code> (empty clears it)</td></tr>
+<tr><td><code>e</code>, <code>E</code></td><td>title, description (in Fenix&#39;s pane)</td></tr>
+<tr><td><code>C</code></td><td>comment, in Markdown</td></tr>
+<tr><td><code>b</code></td><td>a branch for it (below)</td></tr>
+<tr><td><code>y</code>, <code>Y</code>, <code>B</code></td><td>copy its address, its identifier (<code>ENG-123</code>), its branch name</td></tr>
+<tr><td><code>o</code></td><td>open it in the browser</td></tr>
+<tr><td><code>a</code>, <code>t</code></td><td>add it to the agenda; and start its clock</td></tr>
+<tr><td><code>n</code></td><td>a new issue: team, title, description, priority, state, assignee, labels; <code>S</code> creates it</td></tr>
+<tr><td><code>/</code></td><td>a typed filter</td></tr>
+<tr><td><code>R</code>, <code>?</code>, <code>q</code></td><td>refresh, every key, close</td></tr>
+</tbody>
+</table></div>
+<p><strong>The typed filter</strong>: <code>team:ENG state:started assignee:me label:bug login</code>.
+<code>state</code> takes a state&#39;s name (<code>&quot;In Review&quot;</code>) or a type (<code>started</code>);
+<code>assignee</code> and <code>creator</code> take <code>me</code>, <code>none</code> (assignee) or part of a name;
+<code>priority</code> takes <code>urgent</code>, <code>high</code>, <code>medium</code>, <code>low</code>, <code>none</code>; <code>project</code> part of
+a name; <code>is:open</code> (the default), <code>is:closed</code>, <code>is:all</code>. Other words are part
+of the title, and <code>ENG-12</code> is that issue. Everything you type is sent to
+Linear as data, never as part of a query.</p>
+<p>Anything that changes Linear is a deliberate act: a state, priority or person
+picked from a menu, a title or date entered, a comment or description sent
+from its pane, a form submitted with <code>S</code>.</p>
+<h3 id="readme-a-branch-from-an-issue">A branch from an issue</h3>
+<p><code>b</code> makes a branch for the issue in the project you&#39;re in and switches to it,
+running <code>git</code> there (with the permission below; Fenix&#39;s own API has no branch
+call). Its name is the one <strong>Linear suggests</strong> for the issue (<code>branchName</code>,
+such as <code>jo/eng-12-fix-the-login-timeout</code>), or your own, with
+<code>linear.branch_pattern</code>: <code>{id}</code> is <code>eng-12</code>, <code>{ID}</code> <code>ENG-12</code>, <code>{team}</code> <code>eng</code>,
+<code>{number}</code> <code>12</code>, <code>{slug}</code> the title as a slug (<code>feature/{id}-{slug}</code>).</p>
+<ul class="tight">
+<li><p>The branch is made from where you are (<code>HEAD</code>); nothing is fetched.</p></li>
+<li><p><strong>A tree with changes is never touched silently</strong>: it asks first, saying how
+many files changed, and only &quot;yes&quot; goes on. Making a branch changes no file,
+so the changes come with you.</p></li>
+<li><p>A branch that <strong>exists</strong> is switched to, not made again and not reset -- and
+not while the tree has changes: commit or stash first.</p></li>
+<li><p>Already on it: nothing happens.</p></li>
+<li><p>Not a git repository (or no project open): nothing is run; it says so and
+copies the name.</p></li>
+<li><p>Every <code>git</code> it runs, exactly (in the project&#39;s folder; nothing else from Linear or a project&#39;s settings is ever an argument):
+<code>rev-parse --show-toplevel</code>; <code>check-ref-format refs/heads/&lt;name&gt;</code>; <code>status --porcelain</code>; <code>symbolic-ref --short -q HEAD</code>; <code>show-ref --verify --quiet -- refs/heads/&lt;name&gt;</code>; then <code>switch --end-of-options &lt;name&gt;</code> (it exists) or <code>switch -c &lt;name&gt; --</code> (it doesn&#39;t). A name is never where <code>git</code> could read it as an option. (The repository&#39;s own <code>post-checkout</code> hook runs, as for any switch.)</p></li>
+<li><p>The name is checked before <code>git</code> sees it: nothing starting with <code>-</code>, no
+spaces, control characters or <code>..</code>; then <code>git check-ref-format</code> has the
+last word.</p></li>
+</ul>
+<h3 id="readme-the-agenda">The agenda</h3>
+<p><a href="https://github.com/tpedneault/fenix-extensions/blob/main/extensions/agenda">The agenda</a> finds Linear and can import your assigned issues, link
+a task to an issue (<code>ENG-123</code> or its address), keep it up to date, move it
+between Linear&#39;s workflow states (one move for each state of its team; Linear
+has no Blocked state, so Blocked stays in the agenda and sends nothing), set its priority
+(Linear&#39;s 0 to 4 are Urgent, High, Medium, Low, and none, which has no level), due date and
+assignee, labels, comment, and open the new-issue form from a task (it opens
+on Linear&#39;s page, filled in, and the agenda is told at once; add the issue to
+the agenda with <code>a</code> once it&#39;s made). Bodies are Markdown, as Linear has them.</p>
+<p><strong>What the agenda may change.</strong> Fenix 1.5 doesn&#39;t tell an extension who is
+asking it, so any extension could ask Linear&#39;s tracker to change your issues
+as you. Before the first change that arrives through the seam,
+Linear asks: <em>An extension asks to change issues in Linear for you
+(Fenix can&#39;t tell which; usually the Agenda) -- allow?</em> <strong>Allow</strong> lets
+every extension&#39;s changes through Linear until Fenix restarts. <strong>Not now</strong>
+(or Esc) refuses them, and any other for 10 minutes without asking
+again; <code>r</code> on the task tries again after that, and changing the setting
+ends the 10 minutes. A question no one answers within a minute (or that
+Fenix replaced with another picker) refuses what waited, and the next
+change asks again; at most 50 changes wait. <code>linear.seam_writes</code> says for good.
+Reads aren&#39;t asked about, and neither are your own changes on Linear&#39;s page.
+A change sent twice (the same call and <code>op</code>) is done once.</p>
+<h3 id="readme-errors">Errors</h3>
+<p>Linear&#39;s errors are read by what it says, whatever the HTTP status. A change
+the agenda queued is dropped only if Linear can never accept it; what depends
+on how things are now (a state or person that&#39;s gone, an archived issue) is
+shown and waits for <code>r</code>. <code>crates/linear/src/gql.rs</code> has the table.</p>
+<p><strong><code>linear.team</code></strong> is the only setting a project may set. It names the team the
+project belongs to, for the agenda&#39;s &quot;this project only&quot;; only a team key
+(letters and digits) is passed on, and it is never sent to Linear or used as an
+argument.</p>
+<h3 id="readme-coding-agents">Coding agents</h3>
+<p>Two read-only tools (class <code>read</code>): <code>linear_read_issue</code> (an issue by
+identifier or address, with its latest comments) and <code>linear_list_mine</code> (your
+open issues, titles and states). Issue text is written by other people, so it
+is answered as data, with a note saying so, cleaned of control and bidirectional
+characters, and capped (description 16 KiB, the latest 30 comments of 2 KiB,
+the whole at 48 KiB). Nothing creates, comments or changes a state.</p>
+<h3 id="readme-settings">Settings</h3>
+<div class="table"><table>
+<thead><tr><th>Key</th><th></th></tr></thead>
+<tbody>
+<tr><td><code>linear.token</code></td><td>your API key (a secret)</td></tr>
+<tr><td><code>linear.teams</code></td><td>team keys the page lists a cycle and backlog for; empty is all</td></tr>
+<tr><td><code>linear.branch_pattern</code></td><td>how a branch is named; empty is Linear&#39;s suggestion</td></tr>
+<tr><td><code>linear.team</code></td><td>the team key (<code>ENG</code>) of the project you&#39;re in; a project&#39;s own settings may set it, and the agenda&#39;s &quot;this project only&quot; uses it</td></tr>
+<tr><td><code>linear.seam_writes</code></td><td><code>ask</code> (the default), <code>always</code> or <code>never</code>: whether the agenda, or any extension, may change your issues through the tracker seam</td></tr>
+<tr><td><code>linear.sync_minutes</code></td><td>how often linked agenda tasks are brought up to date (at least 5)</td></tr>
+</tbody>
+</table></div>
+<h3 id="readme-what-it-may-do">What it may do</h3>
+<ul class="tight">
+<li><p><strong>Network</strong>: <code>api.linear.app</code>, Linear&#39;s GraphQL API, and nothing else.</p></li>
+<li><p><strong>Secrets</strong>: <code>linear.token</code>, your API key.</p></li>
+<li><p><strong>Programs</strong>: <code>git</code>, in the project: <code>rev-parse</code>, <code>status</code>,
+<code>check-ref-format</code>, <code>symbolic-ref</code>, <code>show-ref</code> to look, <code>switch</code> and
+<code>switch -c</code> to change branch.</p></li>
+<li><p><strong>Files</strong>: the project&#39;s folder, read, as the place <code>git</code> runs. It reads no
+file itself.</p></li>
+</ul>
+<h3 id="readme-building">Building</h3>
+<pre><code class="language-text">cargo test --locked
+cargo xtask pack extensions/linear dist
+</code></pre>
+<p>The tests run on <a href="https://github.com/tpedneault/fenix-extensions/blob/main/crates/linear"><code>crates/linear</code></a> (the client and the
+seam, on recorded transports) and on the test kit (the page, the key, the
+services).</p>
+<p><strong>The fixtures are not recordings.</strong> No Linear workspace was available:
+<code>crates/linear/tests/fixtures</code> are written from Linear&#39;s GraphQL schema and
+documentation, and every query is held to the schema in a test (see
+<code>crates/linear/tests/schema/README.md</code>).</p>
+</section>
+<section aria-labelledby="versions">
+<h2 id="versions">Versions</h2>
+<div class="table"><table>
+<thead><tr><th scope="col">Version</th><th scope="col">Fenix</th><th scope="col">API</th><th scope="col">Size</th><th scope="col">Package</th></tr></thead>
+<tbody>
+<tr><th scope="row">1.0.0</th><td><code>&gt;=1.5, &lt;2</code></td><td>1.5</td><td>309 KB</td><td><a href="https://github.com/tpedneault/fenix-extensions/releases/download/linear-v1.0.0/fenix.linear-1.0.0.fenixext">Download<span class="visually-hidden"> 1.0.0</span></a><code class="sha" title="SHA-256 897628c10bc04289a01c26c6f4803b417930afaae624cc90f686951fc47a4e5e">897628c10b…</code></td></tr>
+</tbody>
+</table></div>
+</section>
+<section class="doc" aria-labelledby="changelog">
+<h2 id="changelog">Changelog</h2>
+<h3 id="changelog-100">1.0.0</h3>
+<p>The first release, for Fenix 1.5 (extension API 1.5): your Linear issues on a page, in your agenda, and for coding agents.</p>
+<ul class="tight">
+<li><p><strong>The page</strong>, <code>SPC o w w</code>: your issues, the issues you made, each team&#39;s active cycle and backlog, and a typed filter (<code>team:ENG state:started assignee:me label:bug login</code>). An issue opens on its own page with its state, priority, assignee, labels, cycle, project, parent, sub-issues, description and comments.</p></li>
+<li><p><strong>Changing an issue</strong>, each a choice you make: <code>s</code> moves it to any of its team&#39;s workflow states, <code>p</code> priority, <code>A</code> assign, <code>u</code> due date, <code>e</code> title, <code>E</code> description, <code>C</code> comment, and <code>n</code> a new issue with its team, title, description, priority, state, assignee and labels. Nothing is sent until you pick or send it.</p></li>
+<li><p><strong>A branch from an issue</strong>, <code>b</code>: Linear&#39;s own suggested branch name for it (or your pattern, in <code>linear.branch_pattern</code>), made and switched to in the project you&#39;re in. A tree with changes is asked about first; a branch that exists is switched to, and not over changes; outside a git repository it says so and copies the name. <code>y</code> copies the address, <code>Y</code> the identifier, <code>B</code> the branch name.</p></li>
+<li><p><strong>The agenda</strong> can import your Linear issues, link a task to one, keep it in step, move it between Linear&#39;s states, comment on it, set its priority, due date and assignee, and open Linear&#39;s new-issue form from a task.</p></li>
+<li><p><strong>Coding agents</strong> get two read-only tools: <code>linear_read_issue</code> (an issue with its latest comments) and <code>linear_list_mine</code>. What other people wrote in Linear comes marked as data, cleaned and capped.</p></li>
+<li><p><strong>Changes from the agenda are asked about</strong> (<code>linear.seam_writes</code>: ask, always, never): allowed until Fenix restarts, or not now for 10 minutes; a question left unanswered for a minute refuses what waited and asks again next time. Your own changes on the page never are.</p></li>
+<li><p><strong>Your API key</strong> is kept in the system&#39;s keychain (<code>linear.token</code>) and sent only to <code>api.linear.app</code>, in the <code>Authorization</code> header. OAuth isn&#39;t supported: it needs a client secret registered with Linear.</p></li>
+<li><p><strong>A branch name can never be read as an option by <code>git</code></strong>: every call that holds it puts it after <code>refs/heads/</code>, after <code>--end-of-options</code>, or as the value of <code>-c</code> (README lists each <code>git</code> run exactly).</p></li>
+<li><p><strong>A change Linear refuses for what&#39;s true now</strong> -- a state, person or label that&#39;s gone, an archived issue, a plan limit -- is told to you and waits for <code>r</code>, instead of being dropped by the agenda as never acceptable; a lock timeout counts as offline and is tried again. Only a request Linear can never accept is dropped.</p></li>
+<li><p><strong><code>linear.team</code></strong> (the one setting a project may set) is held to a team key: anything else answers &quot;no team&quot;, and it is never sent to Linear or to a program.</p></li>
+</ul>
+</section>
+</div>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap">
+<p>Every extension here installs from inside Fenix: <kbd>SPC</kbd> <kbd>h</kbd> <kbd>x</kbd>. Made from the registry's signed index. Index as of <time datetime="2026-12-07">2026-12-07</time>.</p>
+<p><a href="https://github.com/tpedneault/fenix-extensions">fenix-extensions</a> · MIT OR Apache-2.0</p>
+</div>
+</footer>
+</body>
+</html>
