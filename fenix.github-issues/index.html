@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub Issues · Fenix extensions</title>
+<meta name="description" content="GitHub&#39;s issues: your searches, an issue with its comments, a new issue from the repository&#39;s templates, a branch started from one -- and the agenda kept in step with them">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<div class="wrap bar">
+<a class="brand" href="../index.html"><svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><polygon points="8,45 16,45 16,7 8,11" fill="#D63A2F"/><polygon points="16,15 40,3 40,11 16,23" fill="#FF6A3D"/><polygon points="16,29 32,21 32,29 16,37" fill="#FFB547"/></svg><span class="word">fenix</span><span class="sub">extensions</span></a>
+<nav aria-label="Elsewhere"><a href="https://github.com/tpedneault/fenix">Fenix</a><a href="https://github.com/tpedneault/fenix-extensions">Source</a></nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All extensions</a></nav>
+<div class="head">
+<h1>GitHub Issues</h1>
+<p class="id"><code>fenix.github-issues</code></p>
+<p class="lead">GitHub&#39;s issues: your searches, an issue with its comments, a new issue from the repository&#39;s templates, a branch started from one -- and the agenda kept in step with them</p>
+<ul class="tags" aria-label="Categories"><li><a href="../index.html?category=tools">Tools</a></li></ul>
+</div>
+<div class="layout">
+<aside class="facts" aria-labelledby="facts-h">
+<h2 id="facts-h">At a glance</h2>
+<dl>
+<dt>Latest version</dt><dd>1.0.0</dd>
+<dt>Needs Fenix</dt><dd>1.5 or later, before 2 <code>&gt;=1.5, &lt;2</code></dd>
+<dt>Extension API</dt><dd>1.5 <span class="gloss">– a Fenix that offers it or a later 1.x runs it</span></dd>
+<dt>What it is</dt><dd>Code, run in Fenix&#39;s sandbox (WebAssembly)</dd>
+<dt>Download</dt><dd>231 KB</dd>
+<dt>Repository</dt><dd><a href="https://github.com/tpedneault/fenix-extensions">github.com/tpedneault/fenix-extensions</a></dd>
+<dt>Source</dt><dd><a href="https://github.com/tpedneault/fenix-extensions/tree/main/extensions/github-issues">extensions/github-issues</a></dd>
+</dl>
+</aside>
+<div class="content">
+<section aria-labelledby="install">
+<h2 id="install">Install</h2>
+<ol class="steps">
+<li>In Fenix, press <kbd>SPC</kbd> <kbd>h</kbd> <kbd>x</kbd> to open the Extensions page.</li>
+<li>Search for <strong>GitHub Issues</strong>, and install it. Fenix shows what it may do before it installs anything.</li>
+</ol>
+<p class="aside">Or <a href="https://github.com/tpedneault/fenix-extensions/releases/download/github-issues-v1.0.0/fenix.github-issues-1.0.0.fenixext">download the package</a> and run <code>fenix --install-extension fenix.github-issues-1.0.0.fenixext</code>.</p>
+</section>
+<section aria-labelledby="permissions">
+<h2 id="permissions">What it may do</h2>
+<p>Fenix holds it to these, and shows them before installing it. Everything else is closed to it.</p>
+<dl class="perms">
+<div><dt>Runs these programs on your computer</dt><dd><ul class="chips"><li><code>git</code></li><li><code>gh</code></li></ul></dd></div>
+<div><dt>Makes web (HTTP) requests to these hosts</dt><dd><ul class="chips"><li><code>api.github.com</code></li><li><code>${setting:github-issues.server}</code> <span class="gloss">those the setting github-issues.server holds</span></li></ul></dd></div>
+<div><dt>Reads the files in your project</dt></div>
+<div><dt>Reads and keeps secrets in Fenix&#39;s secret store, under these keys</dt><dd><ul class="chips"><li><code>github.token</code></li></ul></dd></div>
+</dl>
+</section>
+<section class="doc" aria-labelledby="readme">
+<h2 id="readme">About</h2>
+<p>GitHub&#39;s issues in Fenix: your searches, an issue with its comments, a
+new issue from the repository&#39;s templates, a branch started from an
+issue -- and, for the agenda, GitHub as a tracker its tasks link to.</p>
+<p><strong>If you already use Review, there&#39;s nothing to set up</strong>: it signs in
+the same way, with the same token.</p>
+<h3 id="readme-the-page">The page</h3>
+<p><code>SPC g i</code> (<code>Ctrl+K g i</code> with standard keys) opens it. Its searches are
+across the top: assigned to you, created by you, mentioning you, the
+repository you&#39;re in (from its remote), the repositories you list, your
+saved searches, and one you type in GitHub&#39;s own syntax (<code>/</code>). Pull
+requests are never among them.</p>
+<div class="table"><table>
+<thead><tr><th>Key</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>Tab</code>, <code>1</code>-<code>9</code></td><td>The next search, or one by number</td></tr>
+<tr><td><code>/</code></td><td>A search typed in GitHub&#39;s syntax (<code>label:bug repo:acme/rocket</code>); <code>is:issue</code> is added</td></tr>
+<tr><td><code>Enter</code></td><td>Open the issue: its fields, linked pull requests, description and comments</td></tr>
+<tr><td><code>C</code></td><td>Comment, in a pane of its own</td></tr>
+<tr><td><code>e</code>, <code>E</code></td><td>Its title, its description</td></tr>
+<tr><td><code>l</code>, <code>A</code></td><td>Its labels, its assignees (commas between)</td></tr>
+<tr><td><code>s</code></td><td>Move it: close as completed, close as not planned, reopen</td></tr>
+<tr><td><code>b</code></td><td>Start a branch for it</td></tr>
+<tr><td><code>a</code></td><td>Add it to the agenda</td></tr>
+<tr><td><code>o</code>, <code>y</code>, <code>Y</code></td><td>The browser; copy its ref (<code>owner/repo#12</code>), its address</td></tr>
+<tr><td><code>n</code></td><td>A new issue</td></tr>
+<tr><td><code>u</code>, <code>q</code></td><td>Read again; back, or close</td></tr>
+</tbody>
+</table></div>
+<p>Nothing changes on GitHub from one key: a comment or an edit is sent
+from its pane or prompt, a move is picked from the list <code>s</code> shows, and
+a new issue goes with <code>S S</code>.</p>
+<p><strong>A new issue</strong> (<code>n</code>): its repository (the one you&#39;re in), title,
+description, labels, assignees, and a template -- the repository&#39;s
+Markdown issue templates (<code>.github/ISSUE_TEMPLATE/*.md</code>; its YAML issue
+forms aren&#39;t read). <code>Enter</code> edits a field, <code>e</code> the description, <code>t</code> a
+template, <code>S S</code> sends it, <code>q</code> puts it away.</p>
+<p><strong>A branch from an issue</strong> (<code>b</code>): its name from the issue, <code>12-short-title</code>
+(the pattern is a setting), proposed in a prompt you can change.
+It&#39;s made only when the project you&#39;re in has a remote that is the
+issue&#39;s repository on the same GitHub: otherwise you&#39;re told which
+repository the project is, and nothing is made. It starts from the
+remote&#39;s default branch (fetched first) when the remote says which,
+else from what&#39;s checked out. Changes you haven&#39;t committed are named in
+the prompt before you press Enter (they come along, as <code>git switch</code>
+carries them; git refuses when they&#39;d be overwritten). A branch of that
+name already there is switched to.</p>
+<p>Nothing that came from a remote reaches git as an option: a remote&#39;s
+name, or the default branch its server named, is used only when it&#39;s a
+name git takes as a branch (never one starting with <code>-</code>), and goes after
+<code>--end-of-options</code>; the fetch is from the issue&#39;s own remote alone, asks
+for <code>refs/heads/&lt;branch&gt;</code>, and may use only https, http, ssh and git
+(<code>GIT_ALLOW_PROTOCOL</code>) -- never <code>file://</code> or <code>ext::</code>. A remote that
+isn&#39;t on the network (a path, <code>file://</code>) is never the issue&#39;s
+repository.</p>
+<h3 id="readme-for-the-agenda">For the agenda</h3>
+<p>The agenda finds it by itself (<code>fenix.github-issues.tracker.*</code>, the
+tracker seam): your open issues to import, linked tasks kept in step,
+and their moves -- close as completed, close as not planned, reopen. An
+open issue is To do and a closed one Done; GitHub has no Doing or
+Blocked, so a card moved there moves in your agenda and nothing is sent.
+Title, description, assignee, labels and comments go to GitHub; GitHub
+has no priority or due date, so those stay on the task. A task&#39;s new
+issue opens this page&#39;s form, filled in. The agenda&#39;s &quot;this project
+only&quot; knows your issues by the repository the project&#39;s remote is.</p>
+<p><strong>Changes from the agenda are asked about.</strong> Any installed extension can
+call the tracker seam, and Fenix doesn&#39;t say which one did, so the first
+change that comes through it in a session -- a move, an edit, a comment,
+a new issue -- asks you first: <em>An extension asks to change issues in GitHub for you
+(Fenix can&#39;t tell which; usually the Agenda) -- allow?</em> <strong>Allow</strong> lets
+every extension&#39;s changes through GitHub until Fenix restarts. <strong>Not now</strong>
+(or Esc) refuses them, and any other for 10 minutes without asking
+again; <code>r</code> on the task tries again after that, and changing the setting
+ends the 10 minutes. A question no one answers within a minute (or that
+Fenix replaced with another picker) refuses what waited, and the next
+change asks again; at most 50 changes wait. <code>github-issues.seam_writes</code> says it for good: <code>ask</code> (the
+default), <code>always</code> or <code>never</code>. What you do on this extension&#39;s own page
+is never asked about. A change sent twice (the agenda gave up waiting,
+and you said send it again) is done once; it&#39;s known by its call and
+<code>op</code> together.</p>
+<h3 id="readme-for-agents">For agents</h3>
+<p>Two tools that only read: <code>read_issue</code> (an issue with its fields,
+description, linked pull requests and most recent comments, capped) and
+<code>my_issues</code> (your open issues). What they answer is said to be other
+people&#39;s words, cleaned and capped; nothing they can do writes.</p>
+<h3 id="readme-settings">Settings</h3>
+<p>Fenix&#39;s own, under Forges (<code>SPC ,</code>, <code>Ctrl+,</code> with standard keys):
+<code>github.token</code>, when the GitHub CLI isn&#39;t signed in (<code>gh auth login</code>).</p>
+<div class="table"><table>
+<thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>github-issues.server</code></td><td>Your GitHub Enterprise Server&#39;s address; empty for github.com. Its token is the GitHub CLI&#39;s for that host (<code>gh auth login --hostname &lt;host&gt;</code>): Fenix&#39;s <code>github.token</code> is github.com&#39;s and is never sent to another server</td></tr>
+<tr><td><code>github-issues.repositories</code></td><td>Repositories whose open issues the page lists</td></tr>
+<tr><td><code>github-issues.queries</code></td><td>Saved searches, by name</td></tr>
+<tr><td><code>github-issues.branch_pattern</code></td><td>A branch&#39;s name: <code>{number}</code>, <code>{title}</code>, <code>{project}</code> (<code>{number}-{title}</code>)</td></tr>
+<tr><td><code>github-issues.seam_writes</code></td><td>Changes from extensions through the seam: <code>ask</code>, <code>always</code>, <code>never</code></td></tr>
+<tr><td><code>github-issues.sync_minutes</code></td><td>How often the agenda&#39;s linked tasks are brought up to date</td></tr>
+</tbody>
+</table></div>
+<h3 id="readme-what-it-may-do">What it may do</h3>
+<ul class="tight">
+<li><p>Reach GitHub&#39;s API, <code>api.github.com</code>, and your Enterprise Server when
+you set one -- nothing else. A project can&#39;t set the server: it&#39;s
+yours alone.</p></li>
+<li><p>Read Fenix&#39;s GitHub token, <code>github.token</code>, the one Review reads. It
+never writes or copies it: the token goes to GitHub&#39;s API in a
+header, and nowhere else -- not to the agenda, an agent, a
+notification or a log.</p></li>
+<li><p>Run <code>git</code> in the project you&#39;re in (its remotes and status, and the
+branch you start from an issue), and <code>gh auth token</code> for the GitHub
+CLI&#39;s token.</p></li>
+<li><p>Open the project for <code>git</code> to run in; it reads and writes nothing
+there itself.</p></li>
+</ul>
+<p>It serves no service that sends GitHub a request of another extension&#39;s
+choosing: the agenda&#39;s calls are the tracker seam&#39;s, each a fixed thing
+to do with an issue.</p>
+<h3 id="readme-building">Building</h3>
+<pre><code class="language-text">cargo xtask pack extensions/github-issues dist
+cargo test --manifest-path extensions/github-issues/Cargo.toml
+cargo test --manifest-path crates/forge/Cargo.toml
+cargo test --manifest-path crates/issues/Cargo.toml
+</code></pre>
+<p>GitHub&#39;s side -- the client, the seam, errors and paging -- is tested in
+<code>crates/forge</code> on responses written from GitHub&#39;s REST API description
+(not recordings); the page, branch and agent answers in <code>crates/issues</code>;
+here, the extension on the test kit&#39;s fake host.</p>
+</section>
+<section aria-labelledby="versions">
+<h2 id="versions">Versions</h2>
+<div class="table"><table>
+<thead><tr><th scope="col">Version</th><th scope="col">Fenix</th><th scope="col">API</th><th scope="col">Size</th><th scope="col">Package</th></tr></thead>
+<tbody>
+<tr><th scope="row">1.0.0</th><td><code>&gt;=1.5, &lt;2</code></td><td>1.5</td><td>231 KB</td><td><a href="https://github.com/tpedneault/fenix-extensions/releases/download/github-issues-v1.0.0/fenix.github-issues-1.0.0.fenixext">Download<span class="visually-hidden"> 1.0.0</span></a><code class="sha" title="SHA-256 908f74a10a5f3172de53fbc3967b2a59ace80a7bf8003ef5a1cf46d57d3c2ae3">908f74a10a…</code></td></tr>
+</tbody>
+</table></div>
+</section>
+<section class="doc" aria-labelledby="changelog">
+<h2 id="changelog">Changelog</h2>
+<h3 id="changelog-100">1.0.0</h3>
+<p>The first release, for Fenix 1.5 (extension API 1.5): GitHub&#39;s issues in
+Fenix.</p>
+<ul class="tight">
+<li><p>Its page (<code>SPC g i</code>): your searches -- assigned to you, created by
+you, mentioning you, the repository you&#39;re in, the repositories and
+searches you save, and one you type in GitHub&#39;s own syntax -- an issue
+with its comments, labels, assignees, milestone and linked pull
+requests, comments and edits, its moves (close as completed, close as
+not planned, reopen), and a new-issue form with the
+repository&#39;s templates.</p></li>
+<li><p>A branch started from an issue (<code>b</code>), named from it, in the project
+you&#39;re in when it&#39;s a clone of the issue&#39;s repository.</p></li>
+<li><p>The agenda&#39;s issues from GitHub, through the tracker seam: linked
+tasks kept in step, their moves, edits, comments and assignees.</p></li>
+<li><p>Changes the agenda (or any extension) asks for through the seam are
+asked about first (<code>github-issues.seam_writes</code>): allowed until Fenix
+restarts, or not now for 10 minutes; a question left unanswered for a
+minute refuses what waited and asks again next time. What you do on its
+page never is asked about.</p></li>
+<li><p>A branch from an issue takes nothing from a remote as an option to
+git, fetches only from the issue&#39;s own remote, and never over
+<code>file://</code> or <code>ext::</code>.</p></li>
+<li><p>A change sent through the seam goes to the issue where it is now
+(moved or transferred), never by following a redirect, and a timeout
+is tried again rather than dropped.</p></li>
+<li><p>On a GitHub Enterprise Server it signs in with the GitHub CLI&#39;s token
+for that host only: Fenix&#39;s <code>github.token</code> is github.com&#39;s, and is
+never sent elsewhere.</p></li>
+<li><p>Two agent tools that read: an issue with its comments, and your open
+issues.</p></li>
+<li><p>Signed in as Review is: Fenix&#39;s GitHub token, or the GitHub CLI&#39;s.
+GitHub Enterprise Server too.</p></li>
+</ul>
+</section>
+</div>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap">
+<p>Every extension here installs from inside Fenix: <kbd>SPC</kbd> <kbd>h</kbd> <kbd>x</kbd>. Made from the registry's signed index. Index as of <time datetime="2026-12-07">2026-12-07</time>.</p>
+<p><a href="https://github.com/tpedneault/fenix-extensions">fenix-extensions</a> · MIT OR Apache-2.0</p>
+</div>
+</footer>
+</body>
+</html>
