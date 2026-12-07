@@ -4853,6 +4853,62 @@
       "repository": "https://github.com/tpedneault/fenix-extensions"
     },
     {
+      "id": "fenix.scala",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "fenix": ">=1.5, <2",
+          "runtime": "wasm",
+          "url": "https://github.com/tpedneault/fenix-extensions/releases/download/scala-v1.0.0/fenix.scala-1.0.0.fenixext",
+          "sha256": "6658ae43c2e405e8daa21b1e25f5b31324b1a97e22a31a51862014694ab8c339",
+          "size": 858320,
+          "dependencies": {},
+          "categories": [
+            "languages",
+            "snippets",
+            "templates"
+          ],
+          "api": "1.5",
+          "permissions": {
+            "editor": "read",
+            "filesystem": "project-read",
+            "network": [
+              "github.com",
+              "objects.githubusercontent.com",
+              "release-assets.githubusercontent.com"
+            ],
+            "process": [
+              "metals",
+              "cs",
+              "coursier",
+              "scala-cli",
+              "sbt",
+              "mill",
+              "gradle",
+              "gradlew",
+              "mvn",
+              "mvnw",
+              "javac",
+              "${setting:scala.jdk}",
+              "/tools/*"
+            ],
+            "sockets": [
+              "tcp://localhost:1024-65535",
+              "tcp://127.0.0.1:1024-65535"
+            ]
+          }
+        }
+      ],
+      "name": "Scala",
+      "description": "Scala 2 and 3: their grammar, Metals (found, or installed with Coursier) with debugging, sbt, scala-cli, Mill, Gradle and Maven tasks, a REPL, a watching build, the project's checks, snippets, and sbt and scala-cli projects",
+      "categories": [
+        "languages",
+        "snippets",
+        "templates"
+      ],
+      "repository": "https://github.com/tpedneault/fenix-extensions"
+    },
+    {
       "id": "fenix.swift",
       "versions": [
         {
