@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nix · Fenix extensions</title>
+<meta name="description" content="Nix: its grammar, nixd or nil, nixfmt, alejandra or nixpkgs-fmt, statix and deadnix on save, flake and NixOS tasks with a picker of a flake&#39;s outputs, the project&#39;s checks, snippets, and flake and NixOS module projects">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<div class="wrap bar">
+<a class="brand" href="../index.html"><svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><polygon points="8,45 16,45 16,7 8,11" fill="#D63A2F"/><polygon points="16,15 40,3 40,11 16,23" fill="#FF6A3D"/><polygon points="16,29 32,21 32,29 16,37" fill="#FFB547"/></svg><span class="word">fenix</span><span class="sub">extensions</span></a>
+<nav aria-label="Elsewhere"><a href="https://github.com/tpedneault/fenix">Fenix</a><a href="https://github.com/tpedneault/fenix-extensions">Source</a></nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All extensions</a></nav>
+<div class="head">
+<h1>Nix</h1>
+<p class="id"><code>fenix.nix</code></p>
+<p class="lead">Nix: its grammar, nixd or nil, nixfmt, alejandra or nixpkgs-fmt, statix and deadnix on save, flake and NixOS tasks with a picker of a flake&#39;s outputs, the project&#39;s checks, snippets, and flake and NixOS module projects</p>
+<ul class="tags" aria-label="Categories"><li><a href="../index.html?category=languages">Languages</a></li><li><a href="../index.html?category=snippets">Snippets</a></li><li><a href="../index.html?category=templates">Templates</a></li></ul>
+</div>
+<div class="layout">
+<aside class="facts" aria-labelledby="facts-h">
+<h2 id="facts-h">At a glance</h2>
+<dl>
+<dt>Latest version</dt><dd>1.0.0</dd>
+<dt>Needs Fenix</dt><dd>1.5 or later, before 2 <code>&gt;=1.5, &lt;2</code></dd>
+<dt>Extension API</dt><dd>1.5 <span class="gloss">– a Fenix that offers it or a later 1.x runs it</span></dd>
+<dt>What it is</dt><dd>Code, run in Fenix&#39;s sandbox (WebAssembly)</dd>
+<dt>Download</dt><dd>377 KB</dd>
+<dt>Repository</dt><dd><a href="https://github.com/tpedneault/fenix-extensions">github.com/tpedneault/fenix-extensions</a></dd>
+<dt>Source</dt><dd><a href="https://github.com/tpedneault/fenix-extensions/tree/main/extensions/nix">extensions/nix</a></dd>
+</dl>
+</aside>
+<div class="content">
+<section aria-labelledby="install">
+<h2 id="install">Install</h2>
+<ol class="steps">
+<li>In Fenix, press <kbd>SPC</kbd> <kbd>h</kbd> <kbd>x</kbd> to open the Extensions page.</li>
+<li>Search for <strong>Nix</strong>, and install it. Fenix shows what it may do before it installs anything.</li>
+</ol>
+<p class="aside">Or <a href="https://github.com/tpedneault/fenix-extensions/releases/download/nix-v1.0.0/fenix.nix-1.0.0.fenixext">download the package</a> and run <code>fenix --install-extension fenix.nix-1.0.0.fenixext</code>.</p>
+</section>
+<section aria-labelledby="permissions">
+<h2 id="permissions">What it may do</h2>
+<p>Fenix holds it to these, and shows them before installing it. Everything else is closed to it.</p>
+<dl class="perms">
+<div><dt>Runs these programs on your computer</dt><dd><ul class="chips"><li><code>nix</code></li><li><code>nix-build</code></li><li><code>nix-shell</code></li><li><code>nixos-rebuild</code></li><li><code>home-manager</code></li><li><code>nixd</code></li><li><code>nil</code></li><li><code>nixfmt</code></li><li><code>alejandra</code></li><li><code>nixpkgs-fmt</code></li><li><code>statix</code></li><li><code>deadnix</code></li></ul></dd></div>
+<div><dt>Reads the files in your project</dt></div>
+<div><dt>Sees where you are in the editor – the file, the cursor, the selection – when its commands run</dt></div>
+</dl>
+</section>
+<section class="doc" aria-labelledby="readme">
+<h2 id="readme">About</h2>
+<p>Nix in Fenix: its grammar (Fenix has none of its own), nixd or nil as the
+language server, nixfmt, alejandra or nixpkgs-fmt as the formatter, statix and
+deadnix on save, the tasks of a flake, of a plain <code>default.nix</code> or
+<code>shell.nix</code>, and of a NixOS or home-manager configuration, pickers of a
+flake&#39;s outputs, the project doctor&#39;s checks, snippets, and two projects for
+the new-project wizard. Built on lang-kit (<code>crates/lang-kit</code>), as each
+language pack is.</p>
+<p>It starts with Fenix. The server and the formatter are set whenever the
+programs are found; the tasks are for a project with a <code>flake.nix</code>,
+<code>default.nix</code> or <code>shell.nix</code> (or a NixOS or home-manager configuration). It
+needs Fenix 1.5 or later (extension API 1.5), and <strong>installs nothing</strong>:
+Nix&#39;s tools come from Nix -- the official installer
+(<a href="https://nixos.org/download/">nixos.org/download</a>), Determinate Systems&#39;, or
+your package manager&#39;s -- and from your profile or the project&#39;s dev shell
+after that. <strong>Without Nix</strong> the pack still highlights, folds, indents and
+completes snippets, and uses the formatter, linters and language server you
+have; the doctor says how to install Nix, and that. What needs Nix itself is
+the tasks, the pickers and a dev shell.</p>
+<h3 id="readme-the-grammar">The grammar</h3>
+<p><code>*.nix</code> files are read with tree-sitter-nix 0.3.0&#39;s grammar (<code>grammars/</code>,
+MIT): highlighted (attribute names, function arguments, calls, builtins,
+paths, URIs, strings and their <code>${ }</code>, escapes, operators), folded (sets,
+lists, <code>let</code>, multi-line strings, and a binding that holds one:
+<code>systemd.services.orbit = { ... };</code>), with Enter indenting inside a set, a
+list or a <code>let</code>, and the breadcrumbs and <code>SPC c s</code> listing the bindings.
+<code>#</code> comments a line. The grammar comes compiled to WebAssembly by the Lumis
+project, from the grammar&#39;s own commit (<code>grammars/README.md</code> has the
+hashes); the grammar&#39;s queries are the model for <code>queries/nix/</code>, written
+for Fenix&#39;s capture names. Not done: highlighting the shell inside a
+<code>buildPhase = &#39;&#39;...&#39;&#39;</code> (Fenix has no injections).</p>
+<h3 id="readme-the-server">The server</h3>
+<p><strong>nixd</strong> (nix-community&#39;s) or <strong>nil</strong> (oxalica&#39;s). Both are maintained and
+both are installed through Nix, not as release binaries -- neither project
+publishes one, so there&#39;s no download for the pack to check and no fix that
+installs one: <code>nix profile install nixpkgs#nixd</code>, or add it to the dev shell.</p>
+<ul class="tight">
+<li><p><strong>nixd</strong> evaluates with Nix&#39;s own libraries: completion of NixOS,
+home-manager and flake-parts options, packages from nixpkgs, and go to
+definition into nixpkgs. It&#39;s the default.</p></li>
+<li><p><strong>nil</strong> analyses the text alone: lighter and quicker to start, with less to
+say about options. It&#39;s the fallback when only nil is found.</p></li>
+</ul>
+<p><code>nix.server</code> (<code>auto</code>, <code>nixd</code>, <code>nil</code>) picks. The server is found on <code>PATH</code> and
+where Nix puts things (<code>~/.nix-profile/bin</code>, <code>nix profile</code>&#39;s folder under
+<code>~/.local/state</code>, <code>/nix/profile</code>, <code>/etc/profiles/per-user/$USER</code>,
+<code>/run/current-system/sw</code>, <code>/nix/var/nix/profiles/default</code>) and in
+<code>~/.local/bin</code>, <code>~/.cargo/bin</code> and Homebrew&#39;s.</p>
+<p><strong>Through the project&#39;s dev shell.</strong> When the server isn&#39;t on <code>PATH</code> but Nix is,
+the doctor&#39;s row for it has a fix, <em>Try it in the project&#39;s dev shell</em>
+(<code>SPC p h</code>, <code>f</code>): a task that runs <code>nix develop --no-write-lock-file -c nixd --version</code> in the task pane, so you see the dev shell being built. When it
+works, <strong>this project</strong> is remembered and the server is started as <code>nix develop --no-write-lock-file -c nixd</code> (<code>nix-shell --run nixd</code> with a <code>shell.nix</code>). A second
+row, <em>Fetch it with nix shell</em>, does the same with <code>nix shell nixpkgs#nixd -c nixd --version</code>, which <strong>downloads</strong> nixd the first time, and sets <code>nix.server_runner</code>
+to <code>nixpkgs</code>. Neither is ever started when a file is opened: until you run a fix,
+a project with no server on <code>PATH</code> starts none.</p>
+<p><strong>Why the dev shell is remembered apart from the settings.</strong> A dev shell runs the
+project&#39;s own code (its <code>shellHook</code>, what its flake evaluates), and Fenix applies
+a project&#39;s <code>.fenix/settings.toml</code> without asking, so a cloned repository could
+otherwise switch it on just by being opened. So <code>nix.server_runner</code> is yours
+alone (<code>path</code> or <code>nixpkgs</code>, never <code>dev-shell</code>, and not a per-project setting), and
+the dev shell is kept in the pack&#39;s own data folder (<code>/data/nix/dev-shell-projects.json</code>),
+by the project&#39;s <strong>full path</strong>, written only when you run the dev shell fix row and
+its task works. A copy of the project, or another clone, isn&#39;t that path and starts
+nothing. The path is trusted, not the files in it: after a <code>git pull</code> brings in a new
+<code>shellHook</code>, the dev shell still runs. <em>Stop using this project&#39;s dev shell</em> (the
+doctor&#39;s row, or <code>nix.server.forget</code>) takes the project out. The pack learns the
+project&#39;s full path from the file you have open, so the fix needs one open.
+<code>nixpkgs</code> runs nixd from the registry, none of the project&#39;s code, so it&#39;s a plain
+setting of yours (every project).</p>
+<p>Two cautions. A dev shell&#39;s <code>shellHook</code> that prints to stdout would reach the
+server&#39;s channel: print to stderr (<code>echo ... &gt;&amp;2</code>). And a server started
+through <code>nix develop</code> is slower to start than one on <code>PATH</code>.</p>
+<h3 id="readme-formatting">Formatting</h3>
+<p><code>SPC c F</code>, and saving with <code>editor.format_on_save</code>, run the formatter on the
+buffer&#39;s text, directly (nothing is evaluated):</p>
+<div class="table"><table>
+<thead><tr><th>Formatter</th><th>Runs</th></tr></thead>
+<tbody>
+<tr><td>nixfmt (the official one, once <code>nixfmt-rfc-style</code>)</td><td><code>nixfmt</code></td></tr>
+<tr><td>alejandra</td><td><code>alejandra --quiet -</code></td></tr>
+<tr><td>nixpkgs-fmt</td><td><code>nixpkgs-fmt</code></td></tr>
+</tbody>
+</table></div>
+<p><strong>Which one</strong>, in order: <code>nix.formatter</code> when it names one (<code>off</code> turns it
+off); else the one the project&#39;s flake names in its <code>formatter</code> output
+(<code>formatter.${system} = pkgs.alejandra;</code>, read from <code>flake.nix</code>&#39;s text, a
+few words after <code>formatter</code> up to the <code>;</code>) -- even when it isn&#39;t installed,
+since a different one would reformat the project in another style: the
+doctor shows it missing and nothing is set; else the first of nixfmt,
+alejandra and nixpkgs-fmt that&#39;s installed. A project that formats with
+<strong>treefmt</strong> (a <code>formatter</code> output naming it, a <code>treefmt.toml</code>) gets no
+formatter on save, for the same reason: a direct call would use another
+style; the doctor says so, and <code>nix.formatter</code> formats with one tool
+anyway.</p>
+<p><strong><code>nix fmt</code> isn&#39;t used on save.</strong> It evaluates the flake before it runs the
+formatter, so it takes seconds where Fenix gives a formatter three, and it
+isn&#39;t a stdin filter for a buffer. It&#39;s the <code>fmt</code> task, for the whole project,
+when the flake has a <code>formatter</code> output. The formatters&#39; output is recorded
+in <code>src/samples/</code> for alejandra and nixpkgs-fmt.</p>
+<h3 id="readme-checks-on-save">Checks on save</h3>
+<ul class="tight">
+<li><p><strong>statix</strong> (<code>statix check -o json</code>): lints with their codes (<code>W01</code>),
+shown with the server&#39;s problems, and <strong>its fixes offered by <code>SPC c a</code></strong>
+(<code>inherit y;</code> for <code>y = y;</code>). It needs a statix built with its <code>json</code>
+feature, as nixpkgs builds it; a statix without it says so in Fenix&#39;s log
+and shows nothing. It respects <code>statix.toml</code> and <code>.gitignore</code>.</p></li>
+<li><p><strong>deadnix</strong> (<code>deadnix -o json</code>): unused <code>let</code> bindings, function
+arguments and pattern names, as warnings. It has no fixes in its JSON (its
+<code>--edit</code> rewrites the file itself), so none are offered. A function&#39;s unused
+arguments can be left out (<code>nix.deadnix_arguments</code> off passes <code>-L</code>: the
+<code>{ pkgs, lib, ... }:</code> style of <code>callPackage</code>). A file deadnix can&#39;t parse
+is the language server&#39;s to say.</p></li>
+</ul>
+<p>Each has a setting (<code>nix.statix</code>, <code>nix.deadnix</code>) and runs only when found.
+They go beside each other: Fenix keeps one list of problems per file for an
+extension, so the pack sets both linters&#39; findings together. Neither is
+required.</p>
+<h3 id="readme-tasks">Tasks</h3>
+<p><code>SPC p t</code>, in this order, in the project&#39;s folder. For a <strong>flake</strong>:</p>
+<div class="table"><table>
+<thead><tr><th>Task</th><th>Runs</th></tr></thead>
+<tbody>
+<tr><td><code>check</code></td><td><code>nix flake check</code></td></tr>
+<tr><td><code>build</code></td><td><code>nix build</code></td></tr>
+<tr><td><code>run</code></td><td><code>nix run</code></td></tr>
+<tr><td><code>fmt</code></td><td><code>nix fmt</code>, when the flake has a <code>formatter</code> output</td></tr>
+<tr><td><code>flake show</code></td><td><code>nix flake show</code></td></tr>
+<tr><td><code>flake update (rewrites flake.lock)</code></td><td><code>nix flake update</code>: last, and named for what it does; no key or default is called <code>update</code></td></tr>
+</tbody>
+</table></div>
+<p>For a <strong><code>default.nix</code> or <code>shell.nix</code></strong> (no flake): <code>build</code> (<code>nix-build</code>, with
+a <code>default.nix</code>) and <code>shell (build only)</code> (<code>nix-shell --run true</code>: builds the
+environment and leaves). For a <strong>NixOS configuration</strong> (<code>nixosConfigurations</code>
+in the flake, or a <code>configuration.nix</code>) with <code>nixos-rebuild</code> installed:
+<code>nixos build</code> and <code>nixos dry-build</code>, each <code>--flake .</code> (the flake&#39;s
+configuration for this machine&#39;s hostname) or <code>-I nixos-config=./configuration.nix</code>. For a <strong>home-manager</strong> one with
+<code>home-manager</code> installed: <code>home-manager build</code>, with <code>--flake .</code> or <code>-f ./home.nix</code>.</p>
+<p><strong>What isn&#39;t there, on purpose.</strong> There is no <code>switch</code> task -- not of NixOS,
+not of home-manager -- and no <code>test</code>, <code>boot</code>, <code>dry-activate</code>, garbage
+collection or profile install: nothing the pack runs changes the running
+system, a profile or the store beyond building. <code>build</code> and <code>dry-build</code> write
+nothing but <code>./result</code>. <code>nixos-rebuild switch</code> is a command you type in a
+terminal. <code>dry-activate</code> isn&#39;t a task either: it needs root, and a task&#39;s
+stdin is closed, so there&#39;s nowhere to answer sudo; <code>dry-build</code> says what
+would change without it. <code>nix flake update</code> rewrites <code>flake.lock</code>: it&#39;s last,
+named for it, and has no key. A task&#39;s stdin is closed: a dev shell isn&#39;t a
+task, it&#39;s <code>SPC m s</code>.</p>
+<h3 id="readme-a-flakes-outputs">A flake&#39;s outputs</h3>
+<p><code>SPC m b</code>, <code>SPC m r</code> and <code>SPC m S</code> run <code>nix flake show --json --no-write-lock-file</code> (it may fetch the flake&#39;s inputs, and can take a
+while; the lock file isn&#39;t written by looking) and list what it prints in
+a picker, for this machine&#39;s system:</p>
+<div class="table"><table>
+<thead><tr><th>Key</th><th>Lists</th><th>Picking runs</th></tr></thead>
+<tbody>
+<tr><td><code>SPC m b</code></td><td><code>packages</code>, <code>checks</code>, <code>devShells</code>, the NixOS configurations&#39; system and the home-manager configurations&#39; activation package</td><td><code>nix build &lt;that&gt;</code>, as a task</td></tr>
+<tr><td><code>SPC m r</code></td><td><code>apps</code>, then <code>packages</code></td><td><code>nix run &lt;that&gt;</code>, as a task</td></tr>
+<tr><td><code>SPC m S</code></td><td><code>devShells</code></td><td><code>nix develop &lt;that&gt;</code>, in a terminal</td></tr>
+</tbody>
+</table></div>
+<p><code>SPC m s</code> opens the default dev shell in a terminal (<code>nix develop</code>, or
+<code>nix-shell</code> with a <code>shell.nix</code>), without a picker. Esc in a picker runs
+nothing. <code>build</code> of a NixOS configuration builds its <code>toplevel</code> and writes
+<code>./result</code>: it doesn&#39;t touch the machine.</p>
+<h3 id="readme-the-doctor">The doctor</h3>
+<div class="table"><table>
+<thead><tr><th>Check</th><th></th><th>Fix row</th></tr></thead>
+<tbody>
+<tr><td>Nix</td><td><code>nix --version</code>; 2.4 or later for a flake; a warning when it isn&#39;t found, never a failure</td><td><em>How to install Nix</em>: text beside the editor, with the installers&#39; addresses; nothing is downloaded</td></tr>
+<tr><td>Flakes</td><td><code>nix config show experimental-features</code> (Nix 2.20 and later) holds <code>flakes</code>; a warning in a flake project, a note elsewhere</td><td>none: it says what to add to <code>nix.conf</code></td></tr>
+<tr><td>Language server</td><td>the server in use and its version; or the runner it&#39;s started through</td><td><em>Try it in the project&#39;s dev shell</em>, <em>Fetch it with nix shell</em> (tasks you start)</td></tr>
+<tr><td>Formatter</td><td>the one in use (the flake&#39;s, or the first found), and why there&#39;s none</td><td>none</td></tr>
+<tr><td>statix, deadnix</td><td>their versions; optional</td><td>none: nixpkgs, or the dev shell</td></tr>
+<tr><td>nixos-rebuild, home-manager</td><td>in a project that has such a configuration; optional</td><td>none</td></tr>
+<tr><td>Without Nix</td><td>when Nix is missing: what still works</td><td></td></tr>
+</tbody>
+</table></div>
+<p><code>SPC m d</code> checks again, and looks for the programs again: a server you
+installed since is found and set.</p>
+<h3 id="readme-snippets">Snippets</h3>
+<div class="table"><table>
+<thead><tr><th>Key</th><th></th></tr></thead>
+<tbody>
+<tr><td><code>flake</code>, <code>devshell</code>, <code>mkshell</code></td><td>a flake skeleton; a <code>devShells</code> output; <code>pkgs.mkShell</code></td></tr>
+<tr><td><code>drv</code>, <code>callpkg</code>, <code>override</code>, <code>fetch</code></td><td><code>stdenv.mkDerivation</code>; <code>callPackage</code>; <code>overrideAttrs</code>; <code>fetchFromGitHub</code></td></tr>
+<tr><td><code>module</code>, <code>opt</code>, <code>enable</code>, <code>mkif</code>, <code>imports</code></td><td>a NixOS module; <code>mkOption</code>; <code>mkEnableOption</code>; <code>mkIf</code>; <code>imports</code></td></tr>
+<tr><td><code>svc</code>, <code>hm</code></td><td>a systemd service; a home-manager module</td></tr>
+<tr><td><code>overlay</code></td><td><code>final: prev: { ... }</code></td></tr>
+<tr><td><code>let</code>, <code>with</code>, <code>inh</code>, <code>inhf</code>, <code>rec</code>, <code>fn</code>, <code>if</code>, <code>assert</code></td><td>the language&#39;s own</td></tr>
+</tbody>
+</table></div>
+<h3 id="readme-new-projects">New projects</h3>
+<p><em>Nix · flake with a dev shell</em> in the new-project wizard: a flake with a
+package and an app built from a shell script, a dev shell holding nixd, statix,
+deadnix and the formatter you pick, that formatter as the flake&#39;s <code>formatter</code>
+output (so <code>nix fmt</code> and Fenix agree), a check, <code>.gitignore</code> and <code>.envrc</code>.
+<em>Nix · NixOS module</em>: a module with <code>enable</code>, <code>port</code> and <code>package</code> options and the
+service they turn on, <code>nixosModules.default</code>, and an example configuration
+that only evaluates the module (build it from <code>SPC m b</code>; it changes nothing on
+the machine). Neither runs anything when it&#39;s made. Flakes only see what Git
+tracks: <code>git add</code> the files first.</p>
+<h3 id="readme-settings">Settings</h3>
+<div class="table"><table>
+<thead><tr><th>Setting</th><th>Default</th><th></th></tr></thead>
+<tbody>
+<tr><td><code>nix.server</code></td><td>auto</td><td><code>auto</code> (nixd, else nil), <code>nixd</code>, <code>nil</code></td></tr>
+<tr><td><code>nix.server_runner</code></td><td>path</td><td><code>path</code> or <code>nixpkgs</code>: where a server not on <code>PATH</code> comes from; yours alone, never a project&#39;s; set by the nixpkgs fix row when it works. The dev shell is remembered per project by its fix row, not here</td></tr>
+<tr><td><code>nix.formatter</code></td><td>auto</td><td><code>auto</code>, <code>nixfmt</code>, <code>alejandra</code>, <code>nixpkgs-fmt</code>, <code>off</code>; per project: it only chooses among those names, run from <code>PATH</code> or a profile, never a path the project gives</td></tr>
+<tr><td><code>nix.statix</code></td><td>on</td><td>statix on a saved file</td></tr>
+<tr><td><code>nix.deadnix</code></td><td>on</td><td>deadnix on a saved file</td></tr>
+<tr><td><code>nix.deadnix_arguments</code></td><td>on</td><td>report unused function arguments</td></tr>
+</tbody>
+</table></div>
+<h3 id="readme-project-kind">Project kind</h3>
+<p>Fenix 1.6 and later know a Nix project (<code>NIX</code>): its tag in front of its name in the project hub, on Home, in the modeline and in the doctor, and opened on <code>flake.nix</code> (else <code>default.nix</code>) when you&#39;ve had none of its files open. It&#39;s declared only: no file marks a folder as one, since a <code>flake.nix</code>, <code>shell.nix</code> or <code>default.nix</code> is far more often a dev shell or a package beside a Ruby, PHP, Terraform or other project than the project itself, and installing this pack must not change what another project is called. <code>kind = &quot;nix&quot;</code> in a project&#39;s <code>.fenix/settings.toml</code> says it by hand, and the project templates here don&#39;t write it (they stay <code>kind = &quot;other&quot;</code>, so the pack needs no newer Fenix): add it yourself to a project that is Nix. Fenix&#39;s own kinds come first anyway. Earlier Fenix ignores this and the pack works there as before. The kind is declared in <code>extension.toml</code> (<code>[[contributes.project_kinds]]</code>); the pack&#39;s context markers (<code>flake.nix</code>, <code>shell.nix</code>, <code>default.nix</code>) say when the pack applies, so it still loads for them.</p>
+<h3 id="readme-keys">Keys</h3>
+<p>After <code>SPC m</code> in a Nix project or file (<code>C-k m</code> with standard keys): <code>d</code>
+checks the project again, <code>b</code> builds a flake output and <code>r</code> runs one (from a
+picker), <code>s</code> opens the dev shell in a terminal and <code>S</code> one of the flake&#39;s.</p>
+<h3 id="readme-what-it-may-do">What it may do</h3>
+<ul class="tight">
+<li><p><strong>Run Nix and its tools</strong> (<code>permissions.process</code>): <code>nix</code> -- the tasks, <code>nix flake show</code> for the pickers, a dev shell in a terminal, and the language
+server through the dev shell or nixpkgs when you ask --, <code>nix-build</code>,
+<code>nix-shell</code>, <code>nixos-rebuild</code> and <code>home-manager</code> (build and dry-build only),
+<code>nixd</code> and <code>nil</code> (the server, and their versions), <code>nixfmt</code>, <code>alejandra</code>
+and <code>nixpkgs-fmt</code> (the formatter), <code>statix</code> and <code>deadnix</code> (on save). No other
+program, and no <code>/tools</code>: the pack installs nothing.</p></li>
+<li><p><strong>Read the project</strong> (<code>filesystem = &quot;project-read&quot;</code>): <code>flake.nix</code>,
+<code>default.nix</code>, <code>shell.nix</code>, <code>configuration.nix</code>, <code>home.nix</code> and
+<code>treefmt.toml</code> at its top, to see what the project is and which formatter
+the flake names. It writes nothing. (<code>nix flake show</code> and the dev shell
+may write what Nix writes: the store, and <code>flake.lock</code> for the tasks that
+update it.)</p></li>
+<li><p><strong>Read the file you save</strong> (<code>editor = &quot;read&quot;</code>): to know which file to lint.</p></li>
+</ul>
+<p>It asks for no network: Nix reaches what a flake&#39;s inputs and a download
+need, as it does in a terminal; that&#39;s Nix&#39;s, not the pack&#39;s.</p>
+<h3 id="readme-not-yet">Not yet</h3>
+<ul class="tight">
+<li><p><strong>Debugging</strong>, and tests: Nix has no debugger the pack wires, and <code>nix flake check</code> is a task.</p></li>
+<li><p><strong><code>nixfmt</code>&#39;s and <code>nixd</code>&#39;s own configuration</strong> (<code>.nixd.json</code>&#39;s option
+expressions): nixd reads its own settings.</p></li>
+<li><p><strong>Injected languages</strong> in strings; <strong><code>.nix</code> files that aren&#39;t Nix</strong> (<code>flake.lock</code>
+is JSON).</p></li>
+<li><p><strong>Remote builders, <code>nix-darwin</code>&#39;s <code>darwin-rebuild</code>, and <code>switch</code>.</strong></p></li>
+</ul>
+<h3 id="readme-building">Building</h3>
+<pre><code class="language-text">cargo xtask pack extensions/nix dist
+cargo xtask install extensions/nix
+cargo test --locked --manifest-path extensions/nix/Cargo.toml
+</code></pre>
+<p><code>cargo test</code> runs the pack on lang-kit&#39;s fake host and the test kit&#39;s: its
+tasks, server and formatter are set per project shape, the doctor reads what
+it finds and offers its fixes (as tasks, never started by themselves), the
+flake pickers list <code>nix flake show</code>&#39;s outputs, statix&#39;s and deadnix&#39;s JSON
+is read into problems with their fixes (<code>src/lint.rs</code>); each piece on its own
+(<code>src/tools.rs</code>, <code>project.rs</code>, <code>choose.rs</code>, <code>doctor.rs</code>, <code>tasks.rs</code>,
+<code>flake.rs</code>); and the data as Fenix reads it (<code>src/data.rs</code>) -- the language
+file, the grammar loaded and the queries run on a flake and a NixOS module,
+the snippets (each is Nix once filled in), the project templates, and the
+manifest against the code. What statix, deadnix, alejandra and nixpkgs-fmt
+printed in <code>src/samples/</code> was recorded from the real programs; what Nix,
+nixd, nil and nixfmt print is written from their documentation (see
+<code>src/samples/README.md</code>).</p>
+</section>
+<section aria-labelledby="versions">
+<h2 id="versions">Versions</h2>
+<div class="table"><table>
+<thead><tr><th scope="col">Version</th><th scope="col">Fenix</th><th scope="col">API</th><th scope="col">Size</th><th scope="col">Package</th></tr></thead>
+<tbody>
+<tr><th scope="row">1.0.0</th><td><code>&gt;=1.5, &lt;2</code></td><td>1.5</td><td>377 KB</td><td><a href="https://github.com/tpedneault/fenix-extensions/releases/download/nix-v1.0.0/fenix.nix-1.0.0.fenixext">Download<span class="visually-hidden"> 1.0.0</span></a><code class="sha" title="SHA-256 66ce204d9b3e3d53a9567d6230a26d50bb3f8d358be521de96b2d8dff66b2a58">66ce204d9b…</code></td></tr>
+</tbody>
+</table></div>
+</section>
+<section class="doc" aria-labelledby="changelog">
+<h2 id="changelog">Changelog</h2>
+<h3 id="changelog-100">1.0.0</h3>
+<ul class="tight">
+<li><p>The first release, for Fenix 1.5 (extension API 1.5): Nix. Its grammar (<code>.nix</code> files: highlighted, folded, indented, with their bindings as the scopes <code>SPC c s</code> and the breadcrumbs list), nixd or nil as the language server, nixfmt, alejandra or nixpkgs-fmt as the formatter, statix and deadnix on save (statix&#39;s fixes offered by <code>SPC c a</code>), tasks for a flake (<code>check</code>, <code>build</code>, <code>run</code>, <code>fmt</code>, <code>flake show</code>, and last <code>flake update (rewrites flake.lock)</code>), for a plain <code>default.nix</code> or <code>shell.nix</code> (<code>build</code>, <code>shell (build only)</code>) and for a NixOS or home-manager configuration (<code>nixos build</code>, <code>nixos dry-build</code>, <code>home-manager build</code>), pickers of a flake&#39;s outputs read from <code>nix flake show --json</code> (<code>SPC m b</code> builds one, <code>SPC m r</code> runs one, <code>SPC m S</code> enters a dev shell in a terminal, <code>SPC m s</code> the default one), the project&#39;s checks, snippets, two project templates (a flake with a dev shell, a NixOS module) and a lesson in the tutorial.</p></li>
+<li><p>Nothing is installed. Nix&#39;s tools come from Nix, so the pack looks on <code>PATH</code> and in the Nix profiles, and installs nothing into its tools folder. The one thing it can do about a missing language server is run it through the project&#39;s dev shell (<code>nix develop -c nixd</code>) or <code>nix shell nixpkgs#nixd -c nixd</code>: each is a fix row on the doctor, runs as a task you watch (it builds the shell or downloads the server), and is remembered only when it works: the dev shell for that project alone, by its full path, in the pack&#39;s own data (never in a settings file, since a repository&#39;s own <code>.fenix/settings.toml</code> is applied without asking and a dev shell runs the project&#39;s code), and nixpkgs in your own <code>nix.server_runner</code>. Nothing is started through Nix before that, and a freshly cloned project starts none.</p></li>
+<li><p>The formatter is the one the flake&#39;s <code>formatter</code> output names (nixfmt, alejandra or nixpkgs-fmt), else the first of the three that&#39;s installed; <code>nix.formatter</code> picks one. Saving never runs <code>nix fmt</code>, which evaluates the flake on every call and takes longer than the three seconds Fenix gives a formatter; the <code>fmt</code> task runs it.</p></li>
+<li><p>There is no <code>switch</code> task, and no <code>test</code>, <code>boot</code>, <code>dry-activate</code> or garbage collection: nothing here changes the running system or deletes from the store. <code>flake update</code> rewrites <code>flake.lock</code>, so it&#39;s last in the list and named for it.</p></li>
+<li><p>Fenix 1.6 and later know a Nix project (<code>NIX</code>), in the project hub, on Home, in the modeline and in the doctor, and open it on <code>flake.nix</code> (else <code>default.nix</code>) when you&#39;ve had none of its files open. It&#39;s declared only: no file makes a folder a Nix project, since a <code>flake.nix</code>, <code>shell.nix</code> or <code>default.nix</code> is far more often a dev shell or a package beside another language&#39;s project, and installing this pack never changes what another project is called. <code>kind = &quot;nix&quot;</code> in a project&#39;s <code>.fenix/settings.toml</code> says it by hand. The pack still loads for those files. Fenix 1.5 ignores all this and the pack works there as before: it&#39;s only data in the manifest.</p></li>
+</ul>
+</section>
+</div>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap">
+<p>Every extension here installs from inside Fenix: <kbd>SPC</kbd> <kbd>h</kbd> <kbd>x</kbd>. Made from the registry's signed index. Index as of <time datetime="2026-12-07">2026-12-07</time>.</p>
+<p><a href="https://github.com/tpedneault/fenix-extensions">fenix-extensions</a> · MIT OR Apache-2.0</p>
+</div>
+</footer>
+</body>
+</html>
