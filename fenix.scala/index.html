@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scala · Fenix extensions</title>
+<meta name="description" content="Scala 2 and 3: their grammar, Metals (found, or installed with Coursier) with debugging, sbt, scala-cli, Mill, Gradle and Maven tasks, a REPL, a watching build, the project&#39;s checks, snippets, and sbt and scala-cli projects">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<div class="wrap bar">
+<a class="brand" href="../index.html"><svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><polygon points="8,45 16,45 16,7 8,11" fill="#D63A2F"/><polygon points="16,15 40,3 40,11 16,23" fill="#FF6A3D"/><polygon points="16,29 32,21 32,29 16,37" fill="#FFB547"/></svg><span class="word">fenix</span><span class="sub">extensions</span></a>
+<nav aria-label="Elsewhere"><a href="https://github.com/tpedneault/fenix">Fenix</a><a href="https://github.com/tpedneault/fenix-extensions">Source</a></nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All extensions</a></nav>
+<div class="head">
+<h1>Scala</h1>
+<p class="id"><code>fenix.scala</code></p>
+<p class="lead">Scala 2 and 3: their grammar, Metals (found, or installed with Coursier) with debugging, sbt, scala-cli, Mill, Gradle and Maven tasks, a REPL, a watching build, the project&#39;s checks, snippets, and sbt and scala-cli projects</p>
+<ul class="tags" aria-label="Categories"><li><a href="../index.html?category=languages">Languages</a></li><li><a href="../index.html?category=snippets">Snippets</a></li><li><a href="../index.html?category=templates">Templates</a></li></ul>
+</div>
+<div class="layout">
+<aside class="facts" aria-labelledby="facts-h">
+<h2 id="facts-h">At a glance</h2>
+<dl>
+<dt>Latest version</dt><dd>1.0.0</dd>
+<dt>Needs Fenix</dt><dd>1.5 or later, before 2 <code>&gt;=1.5, &lt;2</code></dd>
+<dt>Extension API</dt><dd>1.5 <span class="gloss">– a Fenix that offers it or a later 1.x runs it</span></dd>
+<dt>What it is</dt><dd>Code, run in Fenix&#39;s sandbox (WebAssembly)</dd>
+<dt>Download</dt><dd>858 KB</dd>
+<dt>Repository</dt><dd><a href="https://github.com/tpedneault/fenix-extensions">github.com/tpedneault/fenix-extensions</a></dd>
+<dt>Source</dt><dd><a href="https://github.com/tpedneault/fenix-extensions/tree/main/extensions/scala">extensions/scala</a></dd>
+</dl>
+</aside>
+<div class="content">
+<section aria-labelledby="install">
+<h2 id="install">Install</h2>
+<ol class="steps">
+<li>In Fenix, press <kbd>SPC</kbd> <kbd>h</kbd> <kbd>x</kbd> to open the Extensions page.</li>
+<li>Search for <strong>Scala</strong>, and install it. Fenix shows what it may do before it installs anything.</li>
+</ol>
+<p class="aside">Or <a href="https://github.com/tpedneault/fenix-extensions/releases/download/scala-v1.0.0/fenix.scala-1.0.0.fenixext">download the package</a> and run <code>fenix --install-extension fenix.scala-1.0.0.fenixext</code>.</p>
+</section>
+<section aria-labelledby="permissions">
+<h2 id="permissions">What it may do</h2>
+<p>Fenix holds it to these, and shows them before installing it. Everything else is closed to it.</p>
+<dl class="perms">
+<div><dt>Runs these programs on your computer</dt><dd><ul class="chips"><li><code>metals</code></li><li><code>cs</code></li><li><code>coursier</code></li><li><code>scala-cli</code></li><li><code>sbt</code></li><li><code>mill</code></li><li><code>gradle</code></li><li><code>gradlew</code></li><li><code>mvn</code></li><li><code>mvnw</code></li><li><code>javac</code></li><li><code>${setting:scala.jdk}</code> <span class="gloss">the program the setting scala.jdk names</span></li><li><code>/tools/*</code> <span class="gloss">any it installed in its tools folder</span></li></ul></dd></div>
+<div><dt>Makes web (HTTP) requests to these hosts</dt><dd><ul class="chips"><li><code>github.com</code></li><li><code>objects.githubusercontent.com</code></li><li><code>release-assets.githubusercontent.com</code></li></ul></dd></div>
+<div><dt>Opens network connections (TCP and UDP sockets) to these addresses</dt><dd><ul class="chips"><li><code>tcp://localhost:1024-65535</code></li><li><code>tcp://127.0.0.1:1024-65535</code></li></ul></dd></div>
+<div><dt>Reads the files in your project</dt></div>
+<div><dt>Sees where you are in the editor – the file, the cursor, the selection – when its commands run</dt></div>
+</dl>
+</section>
+<section class="doc" aria-labelledby="readme">
+<h2 id="readme">About</h2>
+<p>Scala 2 and 3 in Fenix: their grammar (Fenix has none of its own), Metals as
+the language server -- found where Coursier puts it, or installed through
+Coursier from the project doctor -- with debugging through Metals&#39; debug
+adapter, tasks for sbt, scala-cli, Mill, Gradle and Maven, a REPL, a build
+that compiles as sources change, the file you&#39;re in run by scala-cli, the
+project doctor&#39;s checks, snippets, and an sbt project and a scala-cli script
+in the new-project wizard. Built on lang-kit (<code>crates/lang-kit</code>), as each
+language pack is.</p>
+<p>It starts with Fenix. Metals is started when a Scala file is opened; the
+tasks and the checks are for a project with a build tool&#39;s files (or Scala
+sources) at its top. It needs Fenix 1.5 or later (extension API 1.5), a JDK 17
+or later, and the build tool of your project, which it doesn&#39;t install: sbt,
+scala-cli, Mill, Gradle or Maven. <code>cs install scala-cli sbt mill</code> installs
+the first three once there&#39;s a Coursier.</p>
+<h3 id="readme-files">Files</h3>
+<div class="table"><table>
+<thead><tr><th>Files</th><th>Read as</th></tr></thead>
+<tbody>
+<tr><td><code>*.scala</code></td><td>Scala</td></tr>
+<tr><td><code>*.sc</code></td><td>Scala: Ammonite&#39;s and scala-cli&#39;s scripts, Mill&#39;s older build files</td></tr>
+<tr><td><code>*.sbt</code></td><td>Scala: sbt&#39;s build files</td></tr>
+<tr><td><code>*.mill</code></td><td>Scala: Mill&#39;s own (<code>build.mill</code>, <code>package.mill</code>)</td></tr>
+</tbody>
+</table></div>
+<p><code>//</code> comments a line.</p>
+<h3 id="readme-the-grammar">The grammar</h3>
+<p>Read with tree-sitter-scala 0.24.0 (<code>grammars/</code>, MIT): Scala 2 and Scala 3,
+with indentation syntax, <code>given</code> and <code>using</code>, <code>enum</code>, extension methods,
+<code>opaque</code> types, <code>derives</code>, <code>end</code> markers and scala-cli&#39;s <code>//&gt; using</code>
+directives. Highlighted, folded (each class, object, trait, enum, method,
+<code>given</code> and <code>extension</code>, and block comments), with Enter indenting inside
+braces and brackets and after what opens an indented block (<code>=</code>, <code>:</code>, <code>=&gt;</code>,
+<code>with</code>, <code>then</code>, <code>else</code>, <code>do</code>), and the definitions as the scopes <code>SPC c s</code> and
+the breadcrumbs list: <code>class Fleet(stations: Seq[Station]) extends Iterable[Station]:</code>. The grammar&#39;s package ships queries for other editors;
+the highlights here are adapted from them for Fenix&#39;s capture names, and the
+folds and indents are the pack&#39;s own (<code>queries/scala/</code>). The wasm, its hashes
+and its licence are in <code>grammars/README.md</code>.</p>
+<h3 id="readme-metals">Metals</h3>
+<p>Metals is the language server: completion, hover, go to definition and
+references, rename, code actions, and the compiler&#39;s problems -- Metals
+compiles the project through its build server (Bloop, sbt&#39;s or scala-cli&#39;s
+own), so the diagnostics are the compiler&#39;s, and there&#39;s no linter beside it.</p>
+<p><strong>How it&#39;s obtained.</strong> Metals isn&#39;t a release binary. Its maintainers&#39; way is
+Coursier, which writes a small launcher that runs Metals from Coursier&#39;s
+cache, so that&#39;s what the pack uses, in this order:</p>
+<ol class="tight">
+<li><p>a <code>metals</code> already there: on <code>PATH</code>, in Coursier&#39;s bin folder
+(<code>~/.local/share/coursier/bin</code>, <code>~/Library/Application Support/Coursier/bin</code>,
+<code>%LOCALAPPDATA%\Coursier\data\bin</code>, <code>$COURSIER_BIN_DIR</code>), in Homebrew&#39;s,
+<code>~/.local/bin</code> and the pack&#39;s own folder;</p></li>
+<li><p>otherwise the project doctor (<code>SPC p h</code>) has two fix rows, both visible as
+they run: <strong>Coursier</strong> (<code>f</code>), then <strong>Metals</strong> (<code>f</code> again).</p></li>
+</ol>
+<p>Coursier&#39;s row downloads its native launcher for this machine -- 2.1.26, from
+its GitHub release: Linux and macOS on x86_64 and arm64, Windows on x86_64 --
+checks its SHA-256, unpacks it into the pack&#39;s tools folder and uses it.
+Coursier publishes no checksum file with its releases, so the hashes the pack
+checks (in <code>src/tools.rs</code>) were computed from the files as downloaded from the
+release, the one thing that could be done: they pin what was reviewed, not an
+upstream&#39;s word. Metals&#39; row runs <code>cs install --install-dir ${tools}/metals metals:1.6.9</code> as a task, so its progress is in Task Output; that downloads
+Metals and its dependencies (about 180 MB) into Coursier&#39;s own cache, from Maven
+Central, where Maven Central&#39;s own checksums and Coursier check them. 1.6.9 is
+the stable release the pack was tried with; <code>cs update metals</code> in a terminal
+(or a <code>metals</code> of yours earlier on <code>PATH</code>) is how you move on. Why not the other
+ways: a Metals jar on its own isn&#39;t runnable (its dependencies are resolved by
+Coursier), and a launcher of the pack&#39;s own would be a second thing to keep
+in step with Metals&#39; JVM options.</p>
+<p><strong>A JDK.</strong> Metals 1.6 runs on Java 17 or later (its classes are Java 17&#39;s).
+The doctor&#39;s <em>JDK</em> row says which <code>javac</code> it found -- <code>21.0.12.1 (/usr/lib/jvm/java-21/bin/javac)</code> -- looking, as the Java pack does, in the
+setting <code>scala.jdk</code>, then <code>JAVA_HOME</code>, then <code>PATH</code>, and warns below 17. A
+runtime alone has no <code>javac</code>: Metals and the build tools need a JDK. With
+<code>scala.jdk</code> set, that JDK&#39;s home is Metals&#39; and the tasks&#39; <code>JAVA_HOME</code>;
+without it the environment&#39;s own is used. The pack doesn&#39;t install a JDK.</p>
+<p><strong>Run by the pack.</strong> The pack is the language server to Fenix, not a bare
+<code>language-server-set</code>, as the Java pack is for JDT LS: it starts Metals,
+passes each message through, and does three things Fenix can&#39;t:</p>
+<ul class="tight">
+<li><p>It tells Metals who its client is (no HTTP server for its doctor, no status
+bar, a debugger) and answers its user configuration: <code>autoImportBuilds</code>
+(<code>scala.auto_import</code>), once you&#39;ve allowed the project (below).</p></li>
+<li><p>It answers Metals&#39; <code>window/showMessageRequest</code> questions where the answer
+is the one you&#39;d give, in a project you&#39;ve allowed: <em>Import build</em>; <em>Import
+changes</em>; with no <code>.scalafmt.conf</code>, formatting <em>Run anyway</em> with scalafmt&#39;s
+defaults (Metals would otherwise format nothing and wait); <em>Not now</em> to
+starting its HTTP server. Any other question goes to Fenix, which has no
+prompt for it, as it would without the pack.</p></li>
+<li><p>It asks Metals for its debug adapter (below).</p></li>
+</ul>
+<p><strong>Metals isn&#39;t started until you allow the project.</strong> A build is the
+project&#39;s own code: <code>build.sbt</code> and <code>project/*.scala</code>, <code>build.mill</code>, a Gradle
+script, a <code>.bsp/*.json</code>&#39;s command. Metals connects to it as it starts --
+before any request, with no import question -- by running the command in
+<code>.bsp/*.json</code> or starting Bloop on <code>.bloop/</code>, and importing runs the build
+definition. (Seen in what Metals 1.6.9 logged on start, <code>src/samples/ metals-stdout.bin</code>: &quot;Attempting to connect to the build server...&quot;, &quot;Running
+BSP server ...&quot;, &quot;Imported build&quot;.) Metals has no mode that starts without a
+build server, so in a project you haven&#39;t allowed it isn&#39;t started at all: Fenix
+is answered that there is no server, and the pack asks once, when a Scala
+file opens: <strong>Import this project&#39;s build? This runs its build definition
+(build.sbt / build.mill / ...), which is code from this project.</strong> -- <em>Import</em>,
+<em>Not now</em> (asked again next time) or <em>Never for this project</em>. The answer
+is kept in the pack&#39;s own data folder by the project&#39;s full path, never from
+the project: a copy of it elsewhere is asked about again, and no
+<code>.fenix/settings.toml</code> can say it. Until then there is no completion or
+navigation from Metals (the grammar still highlights and folds); the doctor&#39;s
+<em>Metals and the build</em> row says so, and its fix row, <em>Scala: allow Metals in
+this project</em>, says Import. <em>Scala: forget what&#39;s decided about this
+project&#39;s build</em> undoes either answer. <code>scala.run_metals</code> set to <code>always</code>
+(yours alone) skips the question, for someone who opens only their own code.</p>
+<p>Without a Metals, Fenix is answered at once (no capabilities, and an error to
+what it asks that says to open the project doctor) so it doesn&#39;t wait, and the
+server starts when one is installed. Metals&#39; logs are in the project&#39;s
+<code>.metals/metals.log</code>; Metals&#39; own <code>.metals/</code> and <code>.bloop/</code> folders go in your
+<code>.gitignore</code>.</p>
+<h3 id="readme-formatting">Formatting</h3>
+<p>Metals formats, with the scalafmt your <code>.scalafmt.conf</code> pins (<code>version = &quot;3.8.3&quot;</code> -- Metals downloads that scalafmt itself the first time) and its
+<code>runner.dialect</code>: the format command (<code>SPC c F</code>) asks Metals, a resident
+process, so it takes milliseconds (about 20 ms for a small file once scalafmt
+is loaded) and there is no JVM to start for each format. With no
+<code>.scalafmt.conf</code> it formats with scalafmt&#39;s defaults (the pack answers
+Metals&#39; question).</p>
+<p><strong>On save is different.</strong> <code>editor.format_on_save</code> runs only the formatter an
+extension gives -- a program that reads the text on its stdin and writes the
+formatted text -- never a language server&#39;s formatting; and the programs there
+are scalafmt&#39;s, which on the JVM takes seconds to start and, for a version it
+hasn&#39;t got, to download, past the 3 seconds Fenix gives a formatter. scalafmt&#39;s
+native build starts in milliseconds but formats only with the version it is.
+So the pack has both, each where it works: when <code>.scalafmt.conf</code> pins
+<strong>3.11.5</strong> -- the version the pack&#39;s templates pin -- the doctor&#39;s <em>scalafmt</em>
+row has a fix that installs the native scalafmt 3.11.5 from scalafmt&#39;s release
+(<code>scalafmt-&lt;machine&gt;.zip</code>: again no checksum file, so the pack&#39;s hashes are of
+the downloaded files), and that&#39;s the formatter for saving: <code>scalafmt --stdin --assume-filename ${file}</code>, run in the project so it finds <code>.scalafmt.conf</code>.
+For any other version, saving doesn&#39;t format, and the format command (Metals)
+does; the row says so.</p>
+<h3 id="readme-tasks">Tasks</h3>
+<p><code>SPC p t</code>, each in the project&#39;s top folder, for the build tools the project
+uses. The first tool&#39;s are plain; another&#39;s are prefixed with its name
+(<code>mill: compile</code>).</p>
+<div class="table"><table>
+<thead><tr><th>Tool</th><th>Tasks</th></tr></thead>
+<tbody>
+<tr><td>sbt</td><td><code>compile</code>, <code>test</code>, <code>run</code>, <code>clean</code>; <code>run &lt;project&gt;</code> and <code>test &lt;project&gt;</code> (<code>sbt core/run</code>) for each project <code>build.sbt</code> names (<code>lazy val core = project</code>); <code>scalafix</code> (<code>sbt scalafixAll</code>) when <code>project/plugins.sbt</code> has sbt-scalafix</td></tr>
+<tr><td>scala-cli</td><td><code>compile .</code>, <code>test .</code>, <code>run .</code>, <code>clean .</code>; <code>scalafix</code> (<code>scala-cli --power fix .</code>) when there&#39;s a <code>.scalafix.conf</code></td></tr>
+<tr><td>Mill</td><td><code>compile</code> and <code>test</code> of every module (<code>mill __.compile</code>), <code>run &lt;module&gt;</code> for each <code>object x extends ScalaModule</code>, <code>clean</code>; <code>scalafix</code> (<code>mill __.fix</code>) with a <code>ScalafixModule</code></td></tr>
+<tr><td>Gradle</td><td><code>compileScala</code>, <code>compileTestScala</code>, <code>test</code>, <code>run</code> with the <code>application</code> plugin, <code>scaladoc</code>, <code>clean</code></td></tr>
+<tr><td>Maven</td><td><code>compile</code>, <code>test</code>, <code>package</code>, <code>clean</code></td></tr>
+</tbody>
+</table></div>
+<p>A Gradle or Maven project counts as Scala when its build says so: the <code>scala</code>
+plugin, <code>scala-library</code>, <code>scala3-library</code>, <code>scala-maven-plugin</code>. The Java pack
+has those tools&#39; own tasks, and its project kind has their files; these are the
+Scala ones. A Mill build is found by <code>build.mill</code>, <code>build.mill.scala</code> or
+<code>build.sc</code> (the project&#39;s <code>./mill</code> wrapper is used when you run a task, not before), scala-cli by
+<code>project.scala</code>, <code>.scala-build</code> or <code>.bsp/scala-cli.json</code> -- or, with no other
+build tool, by <code>.sc</code> and <code>.scala</code> files at the top.</p>
+<p>scalafix is a task only: nothing runs it on save, and it&#39;s offered where the
+build already has it set up. The project&#39;s <code>.env</code> goes to each task, and the
+<code>scala.jdk</code> JDK as <code>JAVA_HOME</code>. A task of the same name in <code>.fenix/tools.json</code>
+wins.</p>
+<p>A task&#39;s output is read, not typed into, so what needs a terminal or has no
+end is a command (<code>SPC SPC</code>, or the keys below):</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th></th></tr></thead>
+<tbody>
+<tr><td><em>Scala: a REPL for the project</em></td><td>in a terminal: <code>sbt console</code>, <code>scala-cli repl .</code>, <code>mill -i &lt;module&gt;.console</code>, <code>mvn scala:console</code>; with no build tool, a bare <code>scala-cli repl</code> where scala-cli is. Gradle has none</td></tr>
+<tr><td><em>Scala: compile as sources change</em></td><td>in the background (one of Fenix&#39;s background tasks, its output in a buffer of its own): sbt&#39;s <code>~compile</code>, <code>scala-cli compile . --watch</code>, <code>mill -w __.compile</code>. The same command stops it</td></tr>
+<tr><td><em>Scala: run the file you&#39;re in with scala-cli</em></td><td><code>scala-cli run &lt;file&gt;</code>: a script or a single source with its <code>//&gt; using</code> directives, in any folder, build file or none</td></tr>
+<tr><td><em>Scala: test the file you&#39;re in with scala-cli</em></td><td><code>scala-cli test &lt;file&gt;</code></td></tr>
+<tr><td><em>Scala: import the build into Metals again</em></td><td>Metals&#39; <code>build-import</code>: for <code>scala.auto_import</code> set to <code>initial</code> or <code>off</code>, in an allowed project</td></tr>
+<tr><td><em>Scala: allow Metals in this project</em>, <em>forget what&#39;s decided</em></td><td>the answer to the question above, given or taken back</td></tr>
+</tbody>
+</table></div>
+<h3 id="readme-debugging">Debugging</h3>
+<p><em>Scala: debug the file you&#39;re in with Metals</em> (<code>SPC m b</code>) asks Metals to run
+the file -- its main class, or its tests if it&#39;s a suite -- under its debug
+adapter (<code>debug-adapter-start</code>, <code>runOrTestFile</code>), which Metals starts on a
+port of its choosing. The pack connects Fenix&#39;s debugger to that port
+(<code>debug-adapter-connect</code>) and says so: then <code>SPC u u</code> and the launch <strong>Scala:
+Metals&#39; debug session</strong> start the session, which stops at the breakpoints you
+set (<code>SPC u b</code>). <em>Scala: debug the tests of the file you&#39;re in</em> does the same
+for <code>testFile</code>. Metals decides what runs, so the launch sends no program of its
+own. It needs the build read and compiled (Metals&#39; first start takes a
+moment), and the file to be one Metals knows: a main class, or a test suite of
+a framework it supports (MUnit, ScalaTest, JUnit, ...). What Metals says when it
+can&#39;t (<code>No tests could be found in file: ...</code>) is shown.</p>
+<p>This is the Java pack&#39;s design, which Fenix 1.5 supports: the language server
+starts the adapter, and the pack connects to it. The adapter is Metals&#39; own
+(DAP on a TCP port). While the pack was written, Metals 1.6.9 was driven
+directly, by a DAP client of the author&#39;s, in a scala-cli project: <code>runOrTestFile</code>
+on a main file (<code>initialize</code>, <code>launch</code>, <code>configurationDone</code>: the program&#39;s
+output and its exit came back), and <code>testFile</code> on a MUnit suite (its results,
+with the failing test&#39;s diff, came back as output events); <code>testFile</code> on a file
+with no tests came back as the error above. What was never done is Fenix&#39;s
+debugger connecting to it.</p>
+<h3 id="readme-the-doctor">The doctor</h3>
+<p><code>SPC p h</code>:</p>
+<div class="table"><table>
+<thead><tr><th>Check</th><th></th><th>Fix row</th></tr></thead>
+<tbody>
+<tr><td>JDK</td><td><code>javac -version</code>, 17 or later (a warning below, saying Metals runs on 17); needed in a Scala project; which <code>javac</code> it found, and <code>scala.jdk</code> when that&#39;s the one</td><td>none: Temurin, your package manager, <code>cs java --jvm temurin:21</code></td></tr>
+<tr><td>Coursier</td><td><code>cs version</code>, shown while there&#39;s no Metals</td><td>Coursier 2.1.26 (Linux, macOS; x86_64 and arm64; Windows x86_64)</td></tr>
+<tr><td>Metals</td><td><code>metals --version</code>, optional</td><td>Metals 1.6.9, with Coursier</td></tr>
+<tr><td>sbt, Mill, scala-cli</td><td><code>scala-cli version</code>; sbt and Mill are found, not run (they read the project&#39;s own files to choose their version); the project&#39;s own <code>./mill</code> is shown (&quot;runs when you run a task&quot;), never run to ask</td><td>none: <code>cs install</code> them</td></tr>
+<tr><td>Metals and the build</td><td>whether the project is allowed (above)</td><td><em>Allow Metals in this project</em></td></tr>
+<tr><td>scalafmt</td><td><code>.scalafmt.conf</code>&#39;s version and dialect, and which formatter does what</td><td>scalafmt 3.11.5 (the native one), when the project pins that</td></tr>
+</tbody>
+</table></div>
+<p>Gradle and Maven aren&#39;t asked: the Java pack checks their wrappers. Starting
+an install is said in the message line; how it ended is a notification:
+&quot;Installed Coursier 2.1.26&quot;, or &quot;Couldn&#39;t install Coursier 2.1.26&quot; with which
+step failed and why, and <em>Try again</em>.</p>
+<h3 id="readme-snippets">Snippets</h3>
+<div class="table"><table>
+<thead><tr><th>Key</th><th></th></tr></thead>
+<tbody>
+<tr><td><code>main</code>, <code>maino</code>, <code>app</code></td><td>an <code>@main</code> method (Scala 3); <code>object Main { def main ... }</code>; <code>object Main extends App</code></td></tr>
+<tr><td><code>obj</code>, <code>cls</code>, <code>cc</code>, <code>trait</code></td><td>an object; a class; a case class; a trait</td></tr>
+<tr><td><code>adt</code>, <code>enum</code>, <code>enump</code></td><td>a sealed trait and its case classes; an <code>enum</code>; an <code>enum</code> with parameters and a method</td></tr>
+<tr><td><code>given</code>, <code>using</code>, <code>ext</code>, <code>opaque</code></td><td>a <code>given</code> instance; a method with a <code>using</code> clause; extension methods; an opaque type</td></tr>
+<tr><td><code>def</code>, <code>defg</code>, <code>impl</code></td><td>a method; a generic one; an implicit class (Scala 2)</td></tr>
+<tr><td><code>match</code>, <code>matchb</code>, <code>optm</code></td><td>a <code>match</code>; one with braces; a match on an <code>Option</code></td></tr>
+<tr><td><code>for</code>, <code>forb</code>, <code>fore</code></td><td>a <code>for</code> comprehension; one with braces; a <code>for ... do</code> loop</td></tr>
+<tr><td><code>try</code>, <code>tryb</code>, <code>fut</code>, <code>pl</code></td><td><code>try</code>/<code>catch</code>/<code>finally</code>, with and without braces; a <code>Future</code>; <code>println</code></td></tr>
+<tr><td><code>munit</code>, <code>test</code>, <code>scalatest</code></td><td>a MUnit suite; a MUnit test; a ScalaTest <code>AnyFunSuite</code></td></tr>
+<tr><td><code>usc</code>, <code>udep</code>, <code>utest</code></td><td>scala-cli&#39;s <code>//&gt; using scala</code>, <code>dep</code>, <code>test.dep</code></td></tr>
+<tr><td><code>sbtdep</code>, <code>sbtproj</code></td><td>sbt&#39;s <code>libraryDependencies +=</code>; a <code>lazy val x = (project in file(&quot;x&quot;))</code></td></tr>
+</tbody>
+</table></div>
+<h3 id="readme-new-projects">New projects</h3>
+<p><em>Scala · sbt project</em> in the new-project wizard: <code>build.sbt</code>,
+<code>project/build.properties</code> (sbt 1.12.15), <code>.scalafmt.conf</code> (scalafmt 3.11.5,
+the dialect for the Scala you pick), a <code>.gitignore</code> that keeps <code>target/</code>,
+<code>.bsp/</code>, <code>.bloop/</code> and <code>.metals/</code> out of Git, a <code>Main</code> and a MUnit suite.
+Scala 3.10.1, 3.3.6 (Scala 3&#39;s long-term support line) or 2.13.17: Scala 3&#39;s
+is an <code>@main</code> method, Scala 2&#39;s <code>object Main extends App</code>.
+<em>Scala · scala-cli script</em>: a <code>hello.sc</code> with its <code>//&gt; using</code> directives
+(<code>scala-cli run hello.sc</code>, <code>SPC m r</code>), scalafmt&#39;s configuration and a
+<code>.gitignore</code>. Both run nothing when they&#39;re made; the first sbt or scala-cli
+run downloads the compiler. Each was built and run with the real tool when the
+pack was written (below).</p>
+<h3 id="readme-settings">Settings</h3>
+<div class="table"><table>
+<thead><tr><th>Setting</th><th>Default</th><th></th></tr></thead>
+<tbody>
+<tr><td><code>scala.jdk</code></td><td>none</td><td>the JDK to use -- its <code>java</code>, its <code>bin</code> folder or its home -- when it isn&#39;t <code>JAVA_HOME</code>&#39;s or <code>PATH</code>&#39;s: the doctor checks it, and Metals and the tasks run with it as <code>JAVA_HOME</code></td></tr>
+<tr><td><code>scala.auto_import</code></td><td><code>all</code></td><td>in a project you&#39;ve allowed, when Metals imports the build by itself: <code>all</code> (the first time, and each time a build file changes), <code>initial</code>, or <code>off</code></td></tr>
+<tr><td><code>scala.run_metals</code></td><td><code>ask</code></td><td><code>ask</code>, or <code>always</code>: run Metals and import every project&#39;s build without asking. Yours: no project&#39;s settings can set it, this or any other of the pack&#39;s</td></tr>
+</tbody>
+</table></div>
+<h3 id="readme-project-kind">Project kind</h3>
+<p>Fenix 1.6 and later know a Scala project (<code>SC</code>): its tag in front of its name in the project hub, on Home, in the modeline and in the doctor, found by a <code>build.sbt</code>, <code>build.sc</code>, <code>build.mill</code>, <code>project.scala</code> or <code>.scalafmt.conf</code> at its top, and opened on <code>src/main/scala/Main.scala</code> (or <code>main.scala</code>, <code>{folder}.scala</code>, <code>Main.scala</code>, <code>project.scala</code>, <code>build.sbt</code>) when you&#39;ve had none of its files open. <code>kind = &quot;scala&quot;</code> in <code>.fenix/settings.toml</code> says it by hand. Fenix&#39;s own kinds come first: a project Fenix already takes for Rust, Python, Go, JavaScript, C/C++, Tcl or Arduino stays that one until <code>kind = &quot;scala&quot;</code> says otherwise, so this kind names projects Fenix would otherwise call plain folders. A Scala project built by Gradle or Maven has those tools&#39; files, which are the Java pack&#39;s kind&#39;s: it stays Java until <code>kind = &quot;scala&quot;</code> says otherwise. Your home folder is never a project, whatever dotfiles it holds (<code>.scalafmt.conf</code> among them). Earlier Fenix ignores this and the pack works there as before. The kind is declared in <code>extension.toml</code> (<code>[[contributes.project_kinds]]</code>); the pack&#39;s context markers say when the pack applies, and here they are the same list.</p>
+<h3 id="readme-keys">Keys</h3>
+<p>After <code>SPC m</code> in a Scala project or file (<code>C-k m</code> with standard keys): <code>d</code>
+checks the project again, <code>c</code> opens a REPL, <code>w</code> compiles as sources change
+(again to stop), <code>r</code> and <code>t</code> run and test the file you&#39;re in with scala-cli, <code>b</code>
+debugs it with Metals. Debugging the tests and importing the build again are
+commands to pick.</p>
+<h3 id="readme-what-runs-and-when">What runs, and when</h3>
+<p>Nothing of the project&#39;s own runs at activation, when a file opens, on focus
+or on save: no <code>./mill</code>, <code>./sbt</code>, <code>./gradlew</code>, <code>./mvnw</code> or <code>.bsp</code> command, and
+the project&#39;s wrappers are looked for, never asked their version.</p>
+<div class="table"><table>
+<thead><tr><th>What</th><th>When</th><th>Whose file</th><th>Asked?</th></tr></thead>
+<tbody>
+<tr><td><code>javac -version</code>, <code>cs version</code>, <code>metals --version</code>, <code>scala-cli version</code></td><td>the doctor, at activation and when it&#39;s run again</td><td>your <code>PATH</code>, <code>JAVA_HOME</code>, <code>scala.jdk</code>, Coursier&#39;s and the pack&#39;s folders</td><td>no: they read nothing of the project</td></tr>
+<tr><td>sbt, Mill</td><td>found by name (the doctor), not run</td><td><code>PATH</code> and your tool folders; the project&#39;s <code>./mill</code> only noted</td><td>no run</td></tr>
+<tr><td>Metals (and what it starts: the build server from <code>.bsp/*.json</code> or Bloop from <code>.bloop/</code>, the build&#39;s definition, compiler plugins and macros)</td><td>when a Scala file opens, <strong>once the project is allowed</strong></td><td>the project&#39;s build</td><td>yes: Import, remembered by path</td></tr>
+<tr><td>the build&#39;s tasks (<code>compile</code>, <code>test</code>, <code>run</code>, ... and the REPL, the watch)</td><td>when you pick one</td><td>the project&#39;s build and its wrapper</td><td>yes</td></tr>
+<tr><td><code>scala-cli run</code> / <code>test</code> of the file you&#39;re in</td><td>the command</td><td>that file and its directives</td><td>yes</td></tr>
+<tr><td>debugging (<code>debug-adapter-start</code>)</td><td>the command</td><td>Metals&#39; adapter, the program or tests</td><td>yes, and only in an allowed project</td></tr>
+<tr><td>the native scalafmt, on save</td><td>a save, with <code>editor.format_on_save</code>, once you installed it and <code>.scalafmt.conf</code> pins 3.11.5</td><td><code>.scalafmt.conf</code>, which is configuration (the native build runs only its own version: with another it stops with an error at once, and downloads nothing)</td><td>yes: you installed it and turned it on</td></tr>
+<tr><td>Coursier, scalafmt downloads; <code>cs install metals</code></td><td>their fix rows</td><td>upstream&#39;s releases, checked by SHA-256 / Coursier</td><td>yes</td></tr>
+<tr><td>the launch file</td><td>never runs by itself</td><td>data</td><td>n/a</td></tr>
+</tbody>
+</table></div>
+<h3 id="readme-not-yet">Not yet</h3>
+<ul class="tight">
+<li><p><strong>Test providers</strong>: ScalaTest and MUnit aren&#39;t in the test explorer. Tests
+run through the tasks, <code>scala-cli test</code>, and Metals&#39; debug of the tests.</p></li>
+<li><p><strong>A Windows on ARM Coursier or scalafmt</strong>: neither has a release for it.
+Install them yourself and the pack finds them.</p></li>
+<li><p><strong>Scala.js and Scala Native</strong>: they build as the project does, and Metals
+reads them; nothing here is specific to them.</p></li>
+<li><p><strong>Scala worksheets and Metals&#39; decorations</strong> (inferred types, the doctor&#39;s
+page, tree view): Fenix has no place for them.</p></li>
+</ul>
+<h3 id="readme-what-it-may-do">What it may do</h3>
+<ul class="tight">
+<li><p><strong>Run <code>metals</code>, <code>cs</code> (or <code>coursier</code>), <code>scala-cli</code>, <code>sbt</code>, <code>mill</code> (and
+<code>./mill</code>), <code>gradle</code> and <code>mvn</code> (with their wrappers <code>gradlew</code> and <code>mvnw</code>),
+<code>javac</code>, the JDK you chose (<code>${setting:scala.jdk}</code>) and what&#39;s in the pack&#39;s
+tools folder</strong> (<code>permissions.process</code>): the versions for the doctor, Metals
+as the server, the tasks you start, the REPL, the file you run, and the
+installs. No other program. The formatter on save is the native scalafmt in the
+tools folder.</p></li>
+<li><p><strong>Reach <code>github.com</code>, <code>objects.githubusercontent.com</code> and
+<code>release-assets.githubusercontent.com</code></strong> (<code>permissions.network</code>): to download
+Coursier&#39;s and scalafmt&#39;s releases when you run a fix row. Coursier and the
+build tools reach what they need (Maven Central, GitHub) as they do in a
+terminal; that&#39;s theirs, not the pack&#39;s.</p></li>
+<li><p><strong>Connect to a local port</strong> (<code>permissions.sockets</code>, <code>localhost</code> and
+<code>127.0.0.1</code>, ports 1024 and up): Metals&#39; debug adapter, on a port Metals
+chooses.</p></li>
+<li><p><strong>Read the project</strong> (<code>filesystem = &quot;project-read&quot;</code>): the build files at the
+top and one folder down, <code>.scalafmt.conf</code> and <code>.env</code>, to see which tools it
+uses. It writes nothing.</p></li>
+<li><p><strong>Read the file you&#39;re in</strong> (<code>editor = &quot;read&quot;</code>): to run, test and debug it.</p></li>
+</ul>
+<h3 id="readme-building">Building</h3>
+<pre><code class="language-text">cargo xtask pack extensions/scala dist
+cargo xtask install extensions/scala
+cargo test --locked --manifest-path extensions/scala/Cargo.toml
+</code></pre>
+<p><code>cargo test</code> runs the pack on lang-kit&#39;s fake host and the test kit&#39;s: its
+tasks are set, the doctor reads the versions the tools printed, the fix rows&#39;
+downloads name the releases and their SHA-256s for each platform, Metals is
+started and answered with what it really said (<code>src/samples/metals-stdout.bin</code>),
+the debug adapter&#39;s port is asked for and connected to, the REPL, the watching
+build and the file&#39;s run are started, and the native scalafmt becomes the
+formatter when its version is pinned (<code>src/lib.rs</code>); each piece on its own
+(<code>src/tools.rs</code>, <code>doctor.rs</code>, <code>tasks.rs</code>, <code>project.rs</code>, <code>lsp.rs</code>); and the data
+as Fenix reads it (<code>src/data.rs</code>) -- the language file, the grammar loaded and
+its queries run on a Scala 3 and a Scala 2 sample, the snippets, the project
+templates for each Scala, the launch file, and the manifest against the code.
+What the tools printed in <code>src/samples/</code> was recorded from the real tools on
+Linux x86_64 (see <code>src/samples/README.md</code>); nothing here has run in a Fenix
+window.</p>
+<h3 id="readme-licence">Licence</h3>
+<p>The pack is MIT OR Apache-2.0, as the repository is. The grammar keeps its own:
+tree-sitter-scala&#39;s MIT (<code>grammars/LICENSE-tree-sitter-scala</code>).</p>
+</section>
+<section aria-labelledby="versions">
+<h2 id="versions">Versions</h2>
+<div class="table"><table>
+<thead><tr><th scope="col">Version</th><th scope="col">Fenix</th><th scope="col">API</th><th scope="col">Size</th><th scope="col">Package</th></tr></thead>
+<tbody>
+<tr><th scope="row">1.0.0</th><td><code>&gt;=1.5, &lt;2</code></td><td>1.5</td><td>858 KB</td><td><a href="https://github.com/tpedneault/fenix-extensions/releases/download/scala-v1.0.0/fenix.scala-1.0.0.fenixext">Download<span class="visually-hidden"> 1.0.0</span></a><code class="sha" title="SHA-256 6658ae43c2e405e8daa21b1e25f5b31324b1a97e22a31a51862014694ab8c339">6658ae43c2…</code></td></tr>
+</tbody>
+</table></div>
+</section>
+<section class="doc" aria-labelledby="changelog">
+<h2 id="changelog">Changelog</h2>
+<h3 id="changelog-100">1.0.0</h3>
+<ul class="tight">
+<li><p>The first release, for Fenix 1.5 (extension API 1.5): Scala 2 and 3. Their
+grammar (<code>.scala</code>, <code>.sc</code>, <code>.sbt</code> and <code>.mill</code> files: highlighted, folded,
+indented, with their definitions as the scopes <code>SPC c s</code> and the breadcrumbs
+list), Metals as the language server -- found where Coursier puts it, or
+installed from the project doctor through Coursier 2.1.26, whose download is
+checked against its SHA-256 -- run by the pack so that it answers what Metals
+asks of its client (importing the build, formatting with no
+<code>.scalafmt.conf</code>) and starts Metals&#39; debug adapter -- but only in a project you&#39;ve allowed: Metals connects to a project&#39;s build, which runs the build&#39;s own code, so it isn&#39;t started until you say Import to the pack&#39;s question (remembered by the project&#39;s path, undone by <em>Scala: forget what&#39;s decided about this project&#39;s build</em>, or skipped by your own setting <code>scala.run_metals</code>), and nothing of the project&#39;s, no wrapper, is run at activation or on opening, focusing or saving: <em>Scala: debug the file
+you&#39;re in</em> (<code>SPC m b</code>) and <em>debug the tests</em>, with the launch <em>Scala: Metals&#39;
+debug session</em>. Formatting is Metals&#39; (the format command), with the scalafmt
+<code>.scalafmt.conf</code> pins; on save, where the project pins scalafmt 3.11.5, a
+native scalafmt installed from the doctor. Tasks for sbt (with a run and a test
+for each project), scala-cli, Mill, Gradle and Maven; scalafix as a task where
+the build has it; a REPL in a terminal, a build that compiles as sources
+change, and scala-cli&#39;s run and test of the file you&#39;re in. The project doctor
+checks the JDK (and warns below Java 17, Metals&#39; minimum), Coursier, Metals,
+the build tools and scalafmt. Snippets, a <em>Scala · sbt project</em> and a <em>Scala ·
+scala-cli script</em> for the new-project wizard, and a lesson in the tutorial.
+Fenix 1.6 and later show a project with a <code>build.sbt</code>, <code>build.sc</code>,
+<code>build.mill</code>, <code>project.scala</code> or <code>.scalafmt.conf</code> at its top as a Scala project
+(<code>SC</code>) in the project hub, on Home, in the modeline and in the doctor; earlier
+Fenix ignores that and the pack works there as before.</p></li>
+</ul>
+</section>
+</div>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap">
+<p>Every extension here installs from inside Fenix: <kbd>SPC</kbd> <kbd>h</kbd> <kbd>x</kbd>. Made from the registry's signed index. Index as of <time datetime="2026-12-07">2026-12-07</time>.</p>
+<p><a href="https://github.com/tpedneault/fenix-extensions">fenix-extensions</a> · MIT OR Apache-2.0</p>
+</div>
+</footer>
+</body>
+</html>
