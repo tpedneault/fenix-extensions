@@ -1920,6 +1920,44 @@
       "repository": "https://github.com/tpedneault/fenix-extensions"
     },
     {
+      "id": "fenix.github-issues",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "fenix": ">=1.5, <2",
+          "runtime": "wasm",
+          "url": "https://github.com/tpedneault/fenix-extensions/releases/download/github-issues-v1.0.0/fenix.github-issues-1.0.0.fenixext",
+          "sha256": "908f74a10a5f3172de53fbc3967b2a59ace80a7bf8003ef5a1cf46d57d3c2ae3",
+          "size": 230885,
+          "dependencies": {},
+          "categories": [
+            "tools"
+          ],
+          "api": "1.5",
+          "permissions": {
+            "filesystem": "project-read",
+            "network": [
+              "api.github.com",
+              "${setting:github-issues.server}"
+            ],
+            "process": [
+              "git",
+              "gh"
+            ],
+            "secrets": [
+              "github.token"
+            ]
+          }
+        }
+      ],
+      "name": "GitHub Issues",
+      "description": "GitHub's issues: your searches, an issue with its comments, a new issue from the repository's templates, a branch started from one -- and the agenda kept in step with them",
+      "categories": [
+        "tools"
+      ],
+      "repository": "https://github.com/tpedneault/fenix-extensions"
+    },
+    {
       "id": "fenix.go",
       "versions": [
         {
