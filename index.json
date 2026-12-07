@@ -159,10 +159,26 @@
           "permissions": {
             "editor": "read"
           }
+        },
+        {
+          "version": "1.3.0",
+          "fenix": ">=1.5, <2",
+          "runtime": "wasm",
+          "url": "https://github.com/tpedneault/fenix-extensions/releases/download/agenda-v1.3.0/fenix.agenda-1.3.0.fenixext",
+          "sha256": "62165d581b3ec9c80e7705bf268f663f13c9872a25cac00a3663fdb056da7326",
+          "size": 452913,
+          "dependencies": {},
+          "categories": [
+            "tools"
+          ],
+          "api": "1.5",
+          "permissions": {
+            "editor": "read"
+          }
         }
       ],
       "name": "Agenda",
-      "description": "Tasks on a board, a clock for your time, and a week's timesheet -- linked to Jira issues when Jira is there",
+      "description": "Tasks on a board, a clock for your time, and a week's timesheet -- linked to issues in Jira, or any tracker that serves the agenda",
       "categories": [
         "tools"
       ],
