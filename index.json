@@ -2983,6 +2983,42 @@
       "repository": "https://github.com/tpedneault/fenix-extensions"
     },
     {
+      "id": "fenix.linear",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "fenix": ">=1.5, <2",
+          "runtime": "wasm",
+          "url": "https://github.com/tpedneault/fenix-extensions/releases/download/linear-v1.0.0/fenix.linear-1.0.0.fenixext",
+          "sha256": "897628c10bc04289a01c26c6f4803b417930afaae624cc90f686951fc47a4e5e",
+          "size": 309484,
+          "dependencies": {},
+          "categories": [
+            "tools"
+          ],
+          "api": "1.5",
+          "permissions": {
+            "filesystem": "project-read",
+            "network": [
+              "api.linear.app"
+            ],
+            "process": [
+              "git"
+            ],
+            "secrets": [
+              "linear.token"
+            ]
+          }
+        }
+      ],
+      "name": "Linear",
+      "description": "Your Linear issues: a team's cycle and backlog, an issue with its comments, a new-issue form, a branch started from an issue -- and Linear for the agenda and for coding agents",
+      "categories": [
+        "tools"
+      ],
+      "repository": "https://github.com/tpedneault/fenix-extensions"
+    },
+    {
       "id": "fenix.logs",
       "versions": [
         {
