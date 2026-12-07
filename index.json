@@ -3496,6 +3496,52 @@
       "repository": "https://github.com/tpedneault/fenix-extensions"
     },
     {
+      "id": "fenix.nix",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "fenix": ">=1.5, <2",
+          "runtime": "wasm",
+          "url": "https://github.com/tpedneault/fenix-extensions/releases/download/nix-v1.0.0/fenix.nix-1.0.0.fenixext",
+          "sha256": "66ce204d9b3e3d53a9567d6230a26d50bb3f8d358be521de96b2d8dff66b2a58",
+          "size": 377086,
+          "dependencies": {},
+          "categories": [
+            "languages",
+            "snippets",
+            "templates"
+          ],
+          "api": "1.5",
+          "permissions": {
+            "editor": "read",
+            "filesystem": "project-read",
+            "process": [
+              "nix",
+              "nix-build",
+              "nix-shell",
+              "nixos-rebuild",
+              "home-manager",
+              "nixd",
+              "nil",
+              "nixfmt",
+              "alejandra",
+              "nixpkgs-fmt",
+              "statix",
+              "deadnix"
+            ]
+          }
+        }
+      ],
+      "name": "Nix",
+      "description": "Nix: its grammar, nixd or nil, nixfmt, alejandra or nixpkgs-fmt, statix and deadnix on save, flake and NixOS tasks with a picker of a flake's outputs, the project's checks, snippets, and flake and NixOS module projects",
+      "categories": [
+        "languages",
+        "snippets",
+        "templates"
+      ],
+      "repository": "https://github.com/tpedneault/fenix-extensions"
+    },
+    {
       "id": "fenix.notebook",
       "versions": [
         {
