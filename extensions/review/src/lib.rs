@@ -355,6 +355,20 @@ async fn review_in_worktree(root: String, number: u64) -> Result<(), String> {
     Ok(())
 }
 
+/// The head of request `number`, fetched in the background for its form:
+/// so `A` in its description's box can give the agent the request's own
+/// change, whatever is checked out. Into `FETCH_HEAD` alone -- no branch
+/// or ref is made -- and quietly: without it, the agent's ask says what's
+/// missing.
+fn fetch_head(root: String, number: u64) {
+    run::spawn(async move {
+        let (Ok(client), Some(remote)) = (client::for_repo(&root).await, default_remote(&root).await) else { return };
+        let refspec = client.checkout_refspec(number);
+        let head = refspec.split(':').next().unwrap_or(&refspec).trim_start_matches('+').to_string();
+        let _ = proc::git(&root, &["fetch", "--no-tags", &remote, &head]).await;
+    });
+}
+
 /// `c`: checks the request out in this checkout, as `mr-N`.
 async fn check_out(root: String, number: u64) -> Result<(), String> {
     let client = client::for_repo(&root).await?;
@@ -558,6 +572,7 @@ impl ReviewExtension {
             ReviewAction::EditRequest => {
                 let Some(mr) = page.data.as_ref().map(|d| d.request.clone()) else { return api::notify("still reading it -- E again in a moment") };
                 let (forge, project) = (page.forge.clone(), page.project.clone());
+                fetch_head(root.clone(), mr.number);
                 done(Done::OpenRequest(Box::new(edit_page(PathBuf::from(&root), forge, project, mr))));
             }
             ReviewAction::CopyUrl => {
@@ -846,7 +861,10 @@ impl ReviewExtension {
                 }
                 match result {
                     // One open already for the branch: the form is for it.
-                    Ok(Some(mr)) => r.edit_existing(mr),
+                    Ok(Some(mr)) => {
+                        fetch_head(r.root.to_string_lossy().into_owned(), mr.number);
+                        r.edit_existing(mr);
+                    }
                     Ok(None) => r.existing = Some(None),
                     Err(err) => {
                         r.existing = Some(None);

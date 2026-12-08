@@ -18,12 +18,25 @@ const MAX_DIFF: usize = 96 * 1024;
 pub fn description_ask(page: &RequestPage) -> Ask {
     let template = page.templates.get(page.template).map(|t| t.text.clone()).filter(|t| !t.trim().is_empty());
     let what = if page.forge == "GitLab" { "merge request" } else { "pull request" };
-    let mut prompt = format!(
-        "Write the description of a {what} for the branch {branch} into {base}: what it does and why, how it was tested, anything a reviewer should look at first.",
-        branch = page.branch,
-        base = page.base,
-    );
-    if template.is_some() {
+    // One that's open: its own head, fetched when its form opened, and
+    // its description as it stands, to bring up to date -- not whatever
+    // is checked out here.
+    let open = page.updating.as_ref();
+    let current = open.map(|mr| mr.description.clone()).filter(|d| !d.trim().is_empty());
+    let mut prompt = match (open, &current) {
+        (Some(mr), Some(_)) => format!(
+            "Update the description of {what} {reference}, for the branch {branch} into {base}, to match the change as it is now: what it does and why, how it was tested, anything a reviewer should look at first. Its current description is attached: keep its structure, its headings and what's still true, correct what the change no longer bears out, and add what's missing.",
+            reference = mr.reference(),
+            branch = page.branch,
+            base = page.base,
+        ),
+        _ => format!(
+            "Write the description of a {what} for the branch {branch} into {base}: what it does and why, how it was tested, anything a reviewer should look at first.",
+            branch = page.branch,
+            base = page.base,
+        ),
+    };
+    if template.is_some() && current.is_none() {
         prompt.push_str(" Fill in the repository's template, heading by heading, keeping its headings; leave out a section that asks for something the change doesn't have.");
     }
     if let Some(key) = &page.jira {
@@ -32,11 +45,14 @@ pub fn description_ask(page: &RequestPage) -> Ask {
     prompt.push_str(" Reply with only the description, in Markdown, nothing before or after it, and don't change any files.");
     // As it was found: a base that's only local isn't `origin/` anything.
     let base = page.base_rev();
+    let head = open.map(|mr| mr.sha.clone()).filter(|s| !s.is_empty()).unwrap_or_else(|| "HEAD".to_string());
     let mut ask = Ask::new(&prompt)
-        .attach(Attach::diff(DiffOf::range(&base, "HEAD")))
-        .attach(Attach::commits(&format!("{base}..HEAD")))
+        .attach(Attach::diff(DiffOf::range(&base, &head)))
+        .attach(Attach::commits(&format!("{base}..{head}")))
         .show(Show::Hidden);
-    if let Some(template) = template {
+    if let Some(current) = current {
+        ask = ask.attach(Attach::text("current description", &current));
+    } else if let Some(template) = template {
         ask = ask.attach(Attach::text("pull request template", &template));
     }
     ask

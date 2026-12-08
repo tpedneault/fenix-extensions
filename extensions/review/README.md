@@ -72,9 +72,13 @@ whose request is open (`o` on the Git page, the command), it's that
 request's, filled in as it stands; and `E` on a request's review page
 opens it for any request, its branch checked out or not. Make it a draft
 or ready for review, change who it's assigned to, its labels, title,
-description or target branch, then `S S` saves it. On GitHub the draft
-state moves by its GraphQL API, the rest by REST; on GitLab it's one
-change, a draft marked in its title as GitLab does.
+description or target branch, then `S S` saves it. `A` in the
+description's box, while it's as it stands on the forge, has your agent
+bring it up to date: from the request's own change -- its head fetched
+when the form opens, whatever is checked out here -- and its description
+as it stands, keeping its headings and what's still true. On GitHub
+the draft state moves by its GraphQL API, the rest by REST; on GitLab
+it's one change, a draft marked in its title as GitLab does.
 
 ## Settings
 

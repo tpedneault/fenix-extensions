@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.4.1
+
+For Fenix 1.5 (extension API 1.5):
+
+- `A` in the description of a request that's open has your agent bring
+  it up to date, while it's as the request has it. It was Vim's append
+  there, whatever the box held. The agent reads the request's own change
+  (its head is fetched when the form opens), not what's checked out, and
+  its description as it stands, to keep its headings and what's still
+  true.
+
 ## 1.4.0
 
 For Fenix 1.5 (extension API 1.5):

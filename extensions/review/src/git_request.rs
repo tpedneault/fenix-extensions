@@ -365,6 +365,17 @@ impl RequestPage {
         self.assignees = mr.assignees.join(", ");
         self.labels = mr.labels.join(", ");
         self.filled = self.description.clone();
+        // As it stands on the forge is what's untouched: `A` in the
+        // description's box rewrites it until you change it.
+        self.pristine = RequestDraft {
+            base: self.base.clone(),
+            title: self.title.clone(),
+            description: self.description.clone(),
+            draft: self.draft,
+            reviewers: String::new(),
+            assignees: self.assignees.clone(),
+            labels: self.labels.clone(),
+        };
         self.existing = Some(Some(mr.clone()));
         self.message = Some((format!("{} is open: change what you like, S S saves it -- M reviews it, o opens it in the browser", mr.reference()), false));
         self.updating = Some(mr);
@@ -1010,6 +1021,15 @@ mod tests {
         assert_eq!((p.title.as_str(), p.description.as_str(), p.draft, p.base.as_str()), ("Git daily", "what it does", true, "develop"));
         assert_eq!((p.assignees.as_str(), p.labels.as_str()), ("kim", "git"));
         assert!(p.draft().is_none(), "what's typed goes to it, not into a draft kept");
+        // Its description as it stands is untouched: `A` rewrites it, from
+        // its own head and with what it says now.
+        assert!(p.description_untouched());
+        let ask = crate::drafts::description_ask(&p).payload();
+        assert!(ask.contains("Update the description") && ask.contains("what it does"), "{ask}");
+        assert!(ask.contains(r#""head":"h""#) && ask.contains("origin/develop..h"), "the request's own change, not HEAD's: {ask}");
+        p.set_description("what it does, mine".into());
+        assert!(!p.description_untouched(), "changed, it's yours");
+        p.set_description("what it does".into());
         // Made ready for review, given to sam too, and saved.
         p.draft = false;
         p.assignees = "kim, sam".into();
